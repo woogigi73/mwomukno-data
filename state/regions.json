@@ -407,15 +407,15 @@
    129042146
   ],
   "busan": true,
-  "count": 2331,
+  "count": 2336,
   "estimate": 2157,
   "geo": 2,
-  "last": "20261123",
+  "last": "20261129",
   "model": 17,
-  "model_ok": "20261123",
+  "model_ok": "20261129",
   "name": "부산광역시 중구",
-  "sha": "f6cdb5db7838e58541368d124c866defef710bd007ba7443fa86aef2f3383c9d",
-  "size": 496740
+  "sha": "f79e76c1ed3e3af8dc0f324b3b8cda48fdf413e2fc63b8e6661c4d40a958cd99",
+  "size": 497706
  },
  "3260000": {
   "bbox": [
@@ -497,15 +497,15 @@
    129113933
   ],
   "busan": true,
-  "count": 3478,
+  "count": 3475,
   "estimate": 3087,
   "geo": 2,
-  "last": "20261123",
+  "last": "20261129",
   "model": 16,
-  "model_ok": "20261123",
+  "model_ok": "20261129",
   "name": "부산광역시 동래구",
-  "sha": "8b4e9fc358dfb1f2846cc95ca4a1fc6c6bb189331a95b20fdfd1f8430739d1ca",
-  "size": 757603
+  "sha": "dc675e9bc8b42e17a2165ef094b893f59fea14015db76b85ccfe2032a6da86c3",
+  "size": 757072
  },
  "3310000": {
   "bbox": [
@@ -515,15 +515,15 @@
    129123072
   ],
   "busan": true,
-  "count": 2964,
+  "count": 2962,
   "estimate": 2687,
   "geo": 2,
-  "last": "20261123",
+  "last": "20261129",
   "model": 6,
-  "model_ok": "20261123",
+  "model_ok": "20261129",
   "name": "부산광역시 남구",
-  "sha": "17549152664dd2253f465939ddcc3e84c4a836178ac118ab925abb286f326613",
-  "size": 636427
+  "sha": "ed6585e11509b58d5b8ebccdfaf2732bc95d0f018261fdca8fdeb59cf5342ac8",
+  "size": 636081
  },
  "3320000": {
   "bbox": [
@@ -533,15 +533,15 @@
    129049967
   ],
   "busan": true,
-  "count": 2609,
+  "count": 2611,
   "estimate": 2373,
   "geo": 2,
-  "last": "20261123",
+  "last": "20261129",
   "model": 0,
-  "model_ok": "20261123",
+  "model_ok": "20261129",
   "name": "부산광역시 북구",
-  "sha": "5a9cd2b93783ed3e305930ee99381a650931cb997e6f5140f1afffda596e4172",
-  "size": 563540
+  "sha": "2ab5f72945ba8aecd72944ec57b75189c33037c3a5cf451b726d823f966788f1",
+  "size": 563808
  },
  "3330000": {
   "bbox": [
