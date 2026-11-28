@@ -420,20 +420,20 @@
  "3260000": {
   "bbox": [
    35054510,
-   129006019,
+   129005584,
    35130178,
    129026391
   ],
   "busan": true,
-  "count": 1288,
+  "count": 1289,
   "estimate": 1125,
   "geo": 2,
-  "last": "20261123",
+  "last": "20261129",
   "model": 9,
-  "model_ok": "20261123",
+  "model_ok": "20261129",
   "name": "부산광역시 서구",
-  "sha": "7a19540d210a816be0732562500e304dbad9bbeb10cc685b3f8fd1debd46f10b",
-  "size": 285151
+  "sha": "c26582966872dc741449191b962568ce2e3f4639845872fccfb6c4e8ae0efc4b",
+  "size": 285318
  },
  "3270000": {
   "bbox": [
@@ -443,15 +443,15 @@
    129065403
   ],
   "busan": true,
-  "count": 1479,
+  "count": 1481,
   "estimate": 1337,
   "geo": 2,
-  "last": "20261123",
+  "last": "20261129",
   "model": 30,
-  "model_ok": "20261123",
+  "model_ok": "20261129",
   "name": "부산광역시 동구",
-  "sha": "e6f8a9e2b6c5ba73f32aed2af0ce6f576c7ed915915257833a11725b3a884124",
-  "size": 317671
+  "sha": "af9cf757930d8142661da30871c43241caea8ea61ef98cf29cc133fe25ea8c17",
+  "size": 318075
  },
  "3280000": {
   "bbox": [
@@ -461,15 +461,15 @@
    129090412
   ],
   "busan": true,
-  "count": 1383,
+  "count": 1381,
   "estimate": 1225,
   "geo": 2,
-  "last": "20261123",
+  "last": "20261129",
   "model": 3,
-  "model_ok": "20261123",
+  "model_ok": "20261129",
   "name": "부산광역시 영도구",
-  "sha": "1b3b5067fdbd52ae78537f42e7ccba9c4b131ff3c4c240e7f0be40d8435b13e3",
-  "size": 295881
+  "sha": "a5ce14e9ddc3e5db039688920911acc6f847d09a6a379f7b4cb70d02757a42dd",
+  "size": 295478
  },
  "3290000": {
   "bbox": [
@@ -479,15 +479,15 @@
    129079247
   ],
   "busan": true,
-  "count": 6145,
+  "count": 6149,
   "estimate": 5556,
   "geo": 2,
-  "last": "20261123",
-  "model": 65,
-  "model_ok": "20261123",
+  "last": "20261129",
+  "model": 0,
+  "model_ok": "20261129",
   "name": "부산광역시 부산진구",
-  "sha": "43a9204bfba7ef796c8eedbe2a47e9e3fc2bf3606ce95ab2117a0022b2787980",
-  "size": 1359718
+  "sha": "6d50086a6d7c040c5d9eb5ba9b124f99ca563b3a7ce050d5b09a9fd189dcd99f",
+  "size": 1359275
  },
  "3300000": {
   "bbox": [
