@@ -551,15 +551,15 @@
    129206629
   ],
   "busan": true,
-  "count": 4780,
+  "count": 4800,
   "estimate": 4320,
   "geo": 2,
-  "last": "20261123",
+  "last": "20261129",
   "model": 25,
-  "model_ok": "20261123",
+  "model_ok": "20261129",
   "name": "부산광역시 해운대구",
-  "sha": "64f8fdbce0a4d4ede6028275451738246241a4298dc40444fb364993d0ce6a1a",
-  "size": 1089842
+  "sha": "185e9e3b0d8c82c3f310019216158a204bba364eca92ac4279777e3ccbfca337",
+  "size": 1093765
  },
  "3340000": {
   "bbox": [
@@ -569,15 +569,15 @@
    129011655
   ],
   "busan": true,
-  "count": 3291,
+  "count": 3294,
   "estimate": 3058,
   "geo": 2,
-  "last": "20261123",
+  "last": "20261129",
   "model": 1,
-  "model_ok": "20261123",
+  "model_ok": "20261129",
   "name": "부산광역시 사하구",
-  "sha": "4f76990e50ab6e631f2f7e118a037672119a14bc9a018d864b7c97ebfc8c75cd",
-  "size": 699824
+  "sha": "56c1c85b1f7217f98be465d6f3df197985f0a6b3f402eef598185ee59f28eeb0",
+  "size": 700458
  },
  "3350000": {
   "bbox": [
