@@ -641,15 +641,15 @@
    129134501
   ],
   "busan": true,
-  "count": 3253,
+  "count": 3248,
   "estimate": 2864,
   "geo": 2,
-  "last": "20261124",
+  "last": "20261130",
   "model": 14,
-  "model_ok": "20261124",
+  "model_ok": "20261130",
   "name": "부산광역시 수영구",
-  "sha": "f697373368a4b4096a18970f21c137b3f482ab14e1d8146a17070afb9bea2461",
-  "size": 724057
+  "sha": "5a58f6f871a66b79eef01d838208ce856e373d01628528e249ac3468127a8af5",
+  "size": 722930
  },
  "3390000": {
   "bbox": [
@@ -659,15 +659,15 @@
    129016376
   ],
   "busan": true,
-  "count": 2711,
+  "count": 2709,
   "estimate": 2441,
   "geo": 2,
-  "last": "20261124",
+  "last": "20261130",
   "model": 45,
-  "model_ok": "20261124",
+  "model_ok": "20261130",
   "name": "부산광역시 사상구",
-  "sha": "68dfdc6964dfca1fb220bc44a0a134c29e36730b4dd6f22ad427dcded376fd2a",
-  "size": 573187
+  "sha": "0650817186b188b540acd94078d88e9b73f7d3822a393e806395e6aff24fb0de",
+  "size": 572692
  },
  "3400000": {
   "bbox": [
@@ -677,15 +677,15 @@
    129290408
   ],
   "busan": true,
-  "count": 2812,
+  "count": 2807,
   "estimate": 2591,
   "geo": 2,
-  "last": "20261124",
+  "last": "20261130",
   "model": 16,
-  "model_ok": "20261124",
+  "model_ok": "20261130",
   "name": "부산광역시 기장군",
-  "sha": "e50ea1b8bd1c8fa76ca84c9569bfcb2a13571d6c26f06d366633456bf824eade",
-  "size": 610296
+  "sha": "841e7f59b2fdcc779437ed7dbb6225072daecf66767abb082eeb00b6b59eb35d",
+  "size": 609328
  },
  "3410000": {
   "bbox": [
