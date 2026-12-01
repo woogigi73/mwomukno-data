@@ -806,14 +806,14 @@
    35932537,
    128681675
   ],
-  "count": 3342,
+  "count": 3333,
   "estimate": 3016,
   "geo": 2,
-  "last": "20261125",
+  "last": "20261201",
   "model": 0,
   "name": "대구광역시 달성군",
-  "sha": "db59a12123f0e3d809dbf131de6b6fbb87be49d1c0edf9ff74014f2b77cffaa1",
-  "size": 704703
+  "sha": "58a47a00567f879e768ec9900da216c3fc909ef42f0612f225b54435a2e5b8c9",
+  "size": 702920
  },
  "3520000": {
   "bbox": [
@@ -822,14 +822,14 @@
    37436363,
    126703360
   ],
-  "count": 4588,
+  "count": 4586,
   "estimate": 3959,
   "geo": 2,
-  "last": "20261125",
+  "last": "20261201",
   "model": 0,
   "name": "인천광역시 연수구",
-  "sha": "23355528d521645c498bcd0bca0871b03d433cd3cc4c62de16d483243125f44d",
-  "size": 1124420
+  "sha": "734562e4efcab98c2f03c3469891f38c6aea5e502beea5b0043fa1bc52cdf7ca",
+  "size": 1123948
  },
  "3530000": {
   "bbox": [
@@ -838,14 +838,14 @@
    37477250,
    126774028
   ],
-  "count": 5663,
+  "count": 5661,
   "estimate": 5026,
   "geo": 2,
-  "last": "20261125",
+  "last": "20261201",
   "model": 0,
   "name": "인천광역시 남동구",
-  "sha": "9ac30fe81511cfd8f4a2527c98ae1f695f2caeb27eda841f46585b3c4b7d340e",
-  "size": 1294608
+  "sha": "2f4d1e1ab854f8cc4397c2d8cb0fa5f08ceeac13a6e30909c4cbd9b3a89631f9",
+  "size": 1294089
  },
  "3540000": {
   "bbox": [
