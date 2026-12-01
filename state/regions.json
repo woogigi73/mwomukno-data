@@ -278,14 +278,14 @@
    37485857,
    126918902
   ],
-  "count": 3512,
+  "count": 3505,
   "estimate": 3060,
   "geo": 2,
-  "last": "20261125",
+  "last": "20261201",
   "model": 0,
   "name": "서울특별시 금천구",
-  "sha": "1434490d1a9e0323dbbefafe047262dfa24ea48e4bd013ca20c5a3aafac9ccf3",
-  "size": 813203
+  "sha": "cc1c2cd82496a1ca80df036a3ae7a187918bbba185d1a5aa3d1c29ba86b80774",
+  "size": 811637
  },
  "3180000": {
   "bbox": [
