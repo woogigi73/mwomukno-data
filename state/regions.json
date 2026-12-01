@@ -710,14 +710,14 @@
    36000627,
    128757240
   ],
-  "count": 4055,
+  "count": 4053,
   "estimate": 4030,
   "geo": 2,
-  "last": "20261125",
+  "last": "20261201",
   "model": 0,
   "name": "대구광역시 동구",
-  "sha": "7bdd07525f31d497b3bf12f531f70ad4e9c96d8f0cecf753b56e09c3ab6d669b",
-  "size": 866222
+  "sha": "f4ad322da7f4146975636803a08c415fefd43030ae7f42d02ae1bf24abd7bdfc",
+  "size": 865745
  },
  "3430000": {
   "bbox": [
@@ -729,11 +729,11 @@
   "count": 2429,
   "estimate": 2247,
   "geo": 2,
-  "last": "20261125",
+  "last": "20261201",
   "model": 0,
   "name": "대구광역시 서구",
-  "sha": "7c28a5071a2fdedcef43d781f8ae7e181b2cb34bd3ed3e1cae0343215a4f5a76",
-  "size": 491190
+  "sha": "08d2bf05e54c60feb5734d78fc389bcb98e3a5512ac0d9ace951437dc54dcd56",
+  "size": 491201
  },
  "3440000": {
   "bbox": [
@@ -742,14 +742,14 @@
    35859712,
    128606549
   ],
-  "count": 2250,
+  "count": 2248,
   "estimate": 1937,
   "geo": 2,
-  "last": "20261125",
+  "last": "20261201",
   "model": 0,
   "name": "대구광역시 남구",
-  "sha": "7f6c9b7581b19cd05ae47a859755dd415f8d3b1015108254eeec3684d8e9d3b5",
-  "size": 468733
+  "sha": "d63c09fc902b7d6693de27e81ae91b217b0231f4fa83c570184b4d7154b0a9c9",
+  "size": 468266
  },
  "3450000": {
   "bbox": [
@@ -758,14 +758,14 @@
    35969298,
    128629422
   ],
-  "count": 5217,
+  "count": 5211,
   "estimate": 4603,
   "geo": 2,
-  "last": "20261125",
+  "last": "20261201",
   "model": 0,
   "name": "대구광역시 북구",
-  "sha": "52c19dee9ea62e2f1796ad76fdf0ed3ae6dad4d077fd022e1e6125ba6097451d",
-  "size": 1106214
+  "sha": "2c15da719a23b6b755c51100c4dcad4f50757aaab73d5d10e9a878ddbf27df17",
+  "size": 1104949
  },
  "3460000": {
   "bbox": [
