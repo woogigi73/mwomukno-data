@@ -934,14 +934,14 @@
    36418424,
    127537626
   ],
-  "count": 2985,
+  "count": 2975,
   "estimate": 2654,
   "geo": 2,
-  "last": "20261125",
+  "last": "20261201",
   "model": 0,
   "name": "대전광역시 동구",
-  "sha": "7a5070448331b25d5bad2693c0ceb1bbe56a21da5341ee2b5ea85aa9f3049b4b",
-  "size": 626100
+  "sha": "07963d0836a9332b11fd7c691154e9c6f9bd937b45ab9947414dd652cf27f2d0",
+  "size": 624118
  },
  "3650000": {
   "bbox": [
@@ -966,14 +966,14 @@
    36370366,
    127400899
   ],
-  "count": 6414,
+  "count": 6413,
   "estimate": 5778,
   "geo": 2,
-  "last": "20261125",
+  "last": "20261201",
   "model": 0,
   "name": "대전광역시 서구",
-  "sha": "c41bba427b4dc1f3c72d9cc4256f11d31cbd9740fc317ddc17dadc27f1b38fdf",
-  "size": 1412746
+  "sha": "8d6a4a07baa457b239cdf6e4310cd8045c5f7e072dd98ecb76e4b9e3e38ad1f4",
+  "size": 1412377
  },
  "3670000": {
   "bbox": [
