@@ -1334,14 +1334,14 @@
    37377285,
    126961246
   ],
-  "count": 2494,
+  "count": 2495,
   "estimate": 2250,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "경기도 군포시",
-  "sha": "58be4facd82258235fd1981a0f341dab958d1094f03cd81fff4a9a8aec8994b9",
-  "size": 561591
+  "sha": "07e48c353f69e1541dca5ab8e4671c2ba93d3b14c399d0ffa41d420beeeaafb8",
+  "size": 561672
  },
  "4030000": {
   "bbox": [
@@ -1350,14 +1350,14 @@
    37406975,
    127029649
   ],
-  "count": 1329,
+  "count": 1328,
   "estimate": 1145,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "경기도 의왕시",
-  "sha": "fa671bca76390de6e3812662eefbd4d16de6ae9e29af4e2a43d5538e858d7c40",
-  "size": 291063
+  "sha": "4204753e65053123f8254d3838337e5c9cbdde2c703543014c221e5c4afc5ef7",
+  "size": 290888
  },
  "4040000": {
   "bbox": [
@@ -1366,14 +1366,14 @@
    37576990,
    127275441
   ],
-  "count": 3247,
+  "count": 3242,
   "estimate": 2912,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "경기도 하남시",
-  "sha": "c03276de5fe06374b550ad58c6eae0bb864f22e0f99bc77e6fd6027ce69419dc",
-  "size": 763555
+  "sha": "0ccded09ba26b09b3374a6541b4e3766c40503fcec7102135db22c70ddab2290",
+  "size": 762459
  },
  "4050000": {
   "bbox": [
