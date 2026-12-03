@@ -2823,14 +2823,14 @@
    35439805,
    127094370
   ],
-  "count": 861,
+  "count": 860,
   "estimate": 723,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261204",
   "model": 0,
   "name": "전남광주통합특별시 담양군",
-  "sha": "10d790faeebf122960ce6d9d89e4897b14bba95e89613b310757c105d60c2d1a",
-  "size": 187875
+  "sha": "3f6a9e41e8bb17601f8cff94bd21e4781e954e9b08fbba9ff72f21b52aaf725d",
+  "size": 187669
  },
  "5835000": {
   "bbox": [
@@ -2839,14 +2839,14 @@
    35327842,
    127394288
   ],
-  "count": 435,
+  "count": 434,
   "estimate": 398,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261204",
   "model": 0,
   "name": "전남광주통합특별시 곡성군",
-  "sha": "6c33af7be8ed97c9817d97dc64196eea4fad71f8d4d5a8ae19e16fd9d1a9738f",
-  "size": 91555
+  "sha": "37f9bb6e111d7ba9492ffd7cc6d760f59673c14b3c1056ff251430436ad69a0d",
+  "size": 91374
  },
  "5840000": {
   "bbox": [
@@ -2858,11 +2858,11 @@
   "count": 545,
   "estimate": 520,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261204",
   "model": 0,
   "name": "전남광주통합특별시 구례군",
-  "sha": "f14f3b27866cd9e99432f0ffc99da6d74866b43ba3171eaa1d507dfdfdde0581",
-  "size": 117261
+  "sha": "251905791abbcd6032a3922e16a6724487310e4bee399fe37ad5a8a42bf683a9",
+  "size": 117265
  },
  "5845000": {
   "bbox": [
@@ -2871,14 +2871,14 @@
    34823549,
    127518408
   ],
-  "count": 929,
+  "count": 927,
   "estimate": 909,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261204",
   "model": 0,
   "name": "전남광주통합특별시 고흥군",
-  "sha": "0342730b4dca5affe6070d52f0aa7844a0fe32d7cc1c3aace30bbd0e9e161c26",
-  "size": 198159
+  "sha": "59015b23a8c7fd0895cad38137afecdb163c6ef3059855669eab1b5221032803",
+  "size": 197857
  },
  "5850000": {
   "bbox": [
@@ -2887,14 +2887,14 @@
    34971168,
    127463649
   ],
-  "count": 655,
+  "count": 654,
   "estimate": 598,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261204",
   "model": 0,
   "name": "전남광주통합특별시 보성군",
-  "sha": "fb3ae5281d31810fac7c0cdf0c568e34fa5eba747a1a51b0a6161040a03ddd60",
-  "size": 139561
+  "sha": "0f80add1fd3d08b4724c9e6ae0201aaf9478f2703e74c6eb379cf07e645021e1",
+  "size": 139368
  },
  "5855000": {
   "bbox": [
@@ -2903,14 +2903,14 @@
    35179753,
    127184282
   ],
-  "count": 931,
+  "count": 928,
   "estimate": 819,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261204",
   "model": 0,
   "name": "전남광주통합특별시 화순군",
-  "sha": "f929f364e6991e4173c242b77f7978d24eb16bf9386d19f01a364b26fb86d871",
-  "size": 205975
+  "sha": "afb7342b24d3b0c7877b10c6dcbf5cb6b5b92658fcf4fd4af18a5235bb0434d5",
+  "size": 205329
  },
  "5860000": {
   "bbox": [
@@ -2922,11 +2922,11 @@
   "count": 564,
   "estimate": 547,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261204",
   "model": 0,
   "name": "전남광주통합특별시 장흥군",
-  "sha": "afea3d0b03b783043751ec685a90f1a9f330d5cdabbd9712e064e3a017bc9321",
-  "size": 120355
+  "sha": "df8192fe676d61c49663704f72d8e38ddbfb2bba3f0bf924c1d55936d37a4b91",
+  "size": 120306
  },
  "5865000": {
   "bbox": [
