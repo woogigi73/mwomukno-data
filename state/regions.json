@@ -1590,14 +1590,14 @@
    37005398,
    127568397
   ],
-  "count": 1710,
+  "count": 1701,
   "estimate": 1593,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "충청북도 진천군",
-  "sha": "b9a7a77f1d2f95a5c9885db42c95003a6476f119a87245946f1d73afe972ed6d",
-  "size": 345187
+  "sha": "c14aa2317a6201f17c28fa1c328bbe70d0fea5ff1ae97eb0f4c708bb5e4a8bf1",
+  "size": 343394
  },
  "4460000": {
   "bbox": [
@@ -1609,11 +1609,11 @@
   "count": 733,
   "estimate": 664,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "충청북도 괴산군",
-  "sha": "b93c2f4337d77b1380b85d2840519485a7c5f18b5cab8165d6983115bbf034e8",
-  "size": 145833
+  "sha": "860a614fa050f9a763ac56380d37099534b4bdacc57074ec91e3f4cf8a2935b6",
+  "size": 145837
  },
  "4470000": {
   "bbox": [
@@ -1625,11 +1625,11 @@
   "count": 2315,
   "estimate": 2244,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "충청북도 음성군",
-  "sha": "6ce09903433ec84011b53e9982ec66d78829adba230a164c3e0841b27694c987",
-  "size": 459853
+  "sha": "fe099feefc391a96f3ea50bc546e4eb28e762eba9772dda4541b5c4e4cd4aa11",
+  "size": 459928
  },
  "4480000": {
   "bbox": [
@@ -1641,11 +1641,11 @@
   "count": 743,
   "estimate": 722,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "충청북도 단양군",
-  "sha": "9a52e7ac0e12a47bead9bf058b48c646046a1828ad4cb4bfddf568b5fe788a71",
-  "size": 148278
+  "sha": "fe2c3bdd3a907471acb591ec0c8d55ac30e91284e434edd92a1387b83f8ca364",
+  "size": 148293
  },
  "4490000": {
   "bbox": [
@@ -1657,11 +1657,11 @@
   "count": 9724,
   "estimate": 8895,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "충청남도 천안시 서북구",
-  "sha": "78256c186fd57c191fe0006acecf7d31fe35b9c0e0a6a88a93719b8edcec067e",
-  "size": 2153038
+  "sha": "3fcbdddce96e27ba79a941f78743eabea2588c9d1817e2b00feb244487c74069",
+  "size": 2152660
  },
  "4500000": {
   "bbox": [
@@ -1670,14 +1670,14 @@
    36652035,
    129366894
   ],
-  "count": 2312,
+  "count": 2310,
   "estimate": 2054,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "충청남도 공주시",
-  "sha": "f032f4528f968ff973ec410b35d53345012d70867bfc486e02c83a93a56d3155",
-  "size": 471182
+  "sha": "ad89533d517bf4bd8d5848fdd0630f0ac7e1e06e7b36d1e482c5f014bafcef07",
+  "size": 470826
  },
  "4510000": {
   "bbox": [
@@ -1686,14 +1686,14 @@
    36508227,
    126691899
   ],
-  "count": 2188,
+  "count": 2189,
   "estimate": 1975,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "충청남도 보령시",
-  "sha": "acde343a8c991c65662d60f1c0c867725c800cbe29bc47e184001f9f356a4932",
-  "size": 439884
+  "sha": "f8bf9cab66c0454a1b3ee974567d975664a057c4263b45f0ea57da4c49aa8988",
+  "size": 440035
  },
  "4520000": {
   "bbox": [
@@ -1702,14 +1702,14 @@
    36933044,
    127137493
   ],
-  "count": 5334,
+  "count": 5313,
   "estimate": 4874,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "충청남도 아산시",
-  "sha": "f6b46bf08e33e0eba357148af09a556841811de7bb7b075f9c8506b25c2e9b13",
-  "size": 1147551
+  "sha": "eaea4a3f29e11a39f690fb8f5b067694d0af14361e8a3d26dc79a5ba5bd44422",
+  "size": 1143539
  },
  "4530000": {
   "bbox": [
@@ -1718,14 +1718,14 @@
    37006947,
    126628130
   ],
-  "count": 3052,
+  "count": 3047,
   "estimate": 2730,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "충청남도 서산시",
-  "sha": "77227110ee13131ff9fa1812422a3f8e31125011422733a73a4345de05f5bc05",
-  "size": 632035
+  "sha": "fd8fa8d2b2bda3a2df772aca110ac2d71becc228cffd59f9501675ee1654c54c",
+  "size": 631113
  },
  "4540000": {
   "bbox": [
