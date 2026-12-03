@@ -2169,10 +2169,10 @@
   "count": 515,
   "estimate": 478,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "경상북도 봉화군",
-  "sha": "391d41e7cbcaf6941398145b0a7ce5437641724ac868242441013ab3d818a061",
+  "sha": "7e595a589bc55c74160831af95e4abe4d610f55639445c35b9ccec51f39a7c51",
   "size": 100171
  },
  "5250000": {
@@ -2185,11 +2185,11 @@
   "count": 1100,
   "estimate": 1007,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "경상북도 울진군",
-  "sha": "ff4facdfb28fa9f6d41e35e505b96f5f0a574ff13f9c969fbe95d12ac9a613d6",
-  "size": 224087
+  "sha": "6e9b9bb9518279ccc057bc22f7ac2df4386a25df25066130efd49b1e55271648",
+  "size": 224083
  },
  "5260000": {
   "bbox": [
@@ -2198,14 +2198,14 @@
    38422105,
    130911659
   ],
-  "count": 328,
+  "count": 327,
   "estimate": 309,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "경상북도 울릉군",
-  "sha": "a03667345a4fae1a848ade99c7e944085222eeaa3f86c25bcb37adb3a05db33b",
-  "size": 57432
+  "sha": "e7dfd588211c322e8b09cfd613e516afd2d0f529a897dee8f5b1a3b8c0472f71",
+  "size": 57266
  },
  "5310000": {
   "bbox": [
@@ -2214,14 +2214,14 @@
    35321950,
    128326745
   ],
-  "count": 5883,
+  "count": 5882,
   "estimate": 5116,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "경상남도 진주시",
-  "sha": "a81f87e7c7a31d9608fe82252f83acba3df64fc5362674cac181befa4217fc0a",
-  "size": 1273221
+  "sha": "61f4ac068dbd35c228577cae3ea504f7f1804fdbc3121c69f3d11b3d5eea2d95",
+  "size": 1272979
  },
  "5330000": {
   "bbox": [
@@ -2230,14 +2230,14 @@
    34959200,
    128575265
   ],
-  "count": 2441,
+  "count": 2444,
   "estimate": 2264,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "경상남도 통영시",
-  "sha": "190be787b0cce323dc46dd67d6faae00aa03e02445b0d5bba82ea634905dd0d6",
-  "size": 508929
+  "sha": "61d95f4f1963be2bb52eec7e73195d04624f323520ead0eff0996725a5d65372",
+  "size": 509420
  },
  "5340000": {
   "bbox": [
@@ -2246,14 +2246,14 @@
    35156637,
    128142148
   ],
-  "count": 2144,
+  "count": 2145,
   "estimate": 1900,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "경상남도 사천시",
-  "sha": "fd6342b85551e6c34962a9fa0e6e19ae1b332a8cd84dbd82d5d57efab9705862",
-  "size": 434624
+  "sha": "0e779310c3e8d5e4dd629ab7f86d283631d9aa8cf311b89bcb733d4b0025bec9",
+  "size": 434786
  },
  "5350000": {
   "bbox": [
@@ -2262,14 +2262,14 @@
    35380531,
    129000584
   ],
-  "count": 8632,
+  "count": 8616,
   "estimate": 7685,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "경상남도 김해시",
-  "sha": "57ab404af7dcc8e0ad287980ae40c7048274050c289b3799db40c481ab03ed69",
-  "size": 1820493
+  "sha": "9c1aa751b4c3f198e0ecfa1dc6d5bccb12a02eaa13b9b126b91d0b295f8e89c1",
+  "size": 1817036
  },
  "5360000": {
   "bbox": [
@@ -2278,14 +2278,14 @@
    35611077,
    128996105
   ],
-  "count": 1909,
+  "count": 1905,
   "estimate": 1707,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "경상남도 밀양시",
-  "sha": "e74df46eadc92af3f67f2d3bb0ddf873c9c70c968ce8de2859b5f7f42d88b33c",
-  "size": 386397
+  "sha": "b92da5f98a3a769df9c109f9525662d721bc920add1c05f2cded4bfcca6224c9",
+  "size": 385597
  },
  "5370000": {
   "bbox": [
@@ -2294,14 +2294,14 @@
    35030894,
    128739697
   ],
-  "count": 4405,
+  "count": 4404,
   "estimate": 3980,
   "geo": 2,
-  "last": "20261126",
+  "last": "20261203",
   "model": 0,
   "name": "경상남도 거제시",
-  "sha": "f805e85eb4f574c5cfcac84aa5ac1eb48f67b769bdde6e8630e4100bdf70c006",
-  "size": 943311
+  "sha": "e51f98893e75622bd367b460900e68db2f7a3add095eea53712af3306dfdb2db",
+  "size": 942940
  },
  "5380000": {
   "bbox": [
@@ -2310,14 +2310,14 @@
    35523927,
    129200887
   ],
-  "count": 5732,
+  "count": 5735,
   "estimate": 5210,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261203",
   "model": 0,
   "name": "경상남도 양산시",
-  "sha": "48456125080af1dceab8bbcde16a52766c90dafe83d4bfe896341c09c6883a82",
-  "size": 1191641
+  "sha": "80cd9b1817a7723044075f7e3be53cd4ec22989e76ba0efcdda628328a4de206",
+  "size": 1192112
  },
  "5390000": {
   "bbox": [
@@ -2326,14 +2326,14 @@
    35483386,
    128413499
   ],
-  "count": 419,
+  "count": 420,
   "estimate": 395,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261203",
   "model": 0,
   "name": "경상남도 의령군",
-  "sha": "f7bddda5d07481e546cb8f49fb9bc049ab62359fa6157164ddee40c649451234",
-  "size": 83201
+  "sha": "db959e8e938c5089259601417662841cab4f918b472648efd9a680a608aa01cf",
+  "size": 83387
  },
  "5400000": {
   "bbox": [
@@ -2342,14 +2342,14 @@
    35387346,
    128573471
   ],
-  "count": 1025,
+  "count": 1028,
   "estimate": 931,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261203",
   "model": 0,
   "name": "경상남도 함안군",
-  "sha": "51d26600de9bc9f7446835108840ae6ae7aad5ae3e1d126cf1d0bcd9022157ae",
-  "size": 205128
+  "sha": "efe1b13ec315c05bbaa3ef3663fbd09199c0793847a419dc3256640ad47d1b51",
+  "size": 205691
  },
  "5410000": {
   "bbox": [
@@ -2358,14 +2358,14 @@
    35639614,
    128649251
   ],
-  "count": 1140,
+  "count": 1138,
   "estimate": 1050,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261203",
   "model": 0,
   "name": "경상남도 창녕군",
-  "sha": "80c66d30fd01a5a8ad0072d9074482b83a0398a7fc78403bb6bb324e02dd7611",
-  "size": 224284
+  "sha": "7de5cebf81f563f3a462b5e8ed1a998c7b67131657c6955ee30bf3b35ddbb233",
+  "size": 223885
  },
  "5420000": {
   "bbox": [
@@ -2374,14 +2374,14 @@
    35109284,
    128496803
   ],
-  "count": 912,
+  "count": 911,
   "estimate": 840,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261203",
   "model": 0,
   "name": "경상남도 고성군",
-  "sha": "38015ebdd4dfdfa54f2c3f158f0546e55bee2af10ce7389ca856d0e88f3b1aa8",
-  "size": 184479
+  "sha": "d7f2b7e3202d5f0fd80c035fee5334b8668f4a4f803d41cd6eaea3f8b17f74c3",
+  "size": 184248
  },
  "5430000": {
   "bbox": [
@@ -2390,14 +2390,14 @@
    34946289,
    128075220
   ],
-  "count": 1019,
+  "count": 1017,
   "estimate": 924,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261203",
   "model": 0,
   "name": "경상남도 남해군",
-  "sha": "1bf3cab451fbd80894e1716a42069f31560df9dbea05e09e5b6b3a48a85a99db",
-  "size": 207727
+  "sha": "0bf7c0a51a2f244cda766bbd1f9c99acf1aa813b8642c310b92354b57786cc6f",
+  "size": 207370
  },
  "5440000": {
   "bbox": [
