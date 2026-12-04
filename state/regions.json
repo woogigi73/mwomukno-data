@@ -3050,11 +3050,11 @@
   "count": 782,
   "estimate": 720,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261204",
   "model": 0,
   "name": "전남광주통합특별시 완도군",
-  "sha": "0cfe39e4d89fc2ba32ca60ff445fe11b541d777e406e6a3d50f16773be01ed10",
-  "size": 166146
+  "sha": "61d4d552a08e3e1bf3846778a6a8b87ccf82d319eca4a5921eabbc8332ebcd4a",
+  "size": 166161
  },
  "5905000": {
   "bbox": [
@@ -3063,14 +3063,14 @@
    34580356,
    126377186
   ],
-  "count": 496,
+  "count": 495,
   "estimate": 499,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261204",
   "model": 0,
   "name": "전남광주통합특별시 진도군",
-  "sha": "91d05df254f1da048b0ea2cdaf97ffc7e02f32a58fbdb2723bf0a4de45293a34",
-  "size": 103628
+  "sha": "23b59808566c18364ba76cc6b270139bb5f2ec3bd1057fb744cfe97afdf276f5",
+  "size": 103399
  },
  "5910000": {
   "bbox": [
