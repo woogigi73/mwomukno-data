@@ -3111,15 +3111,15 @@
    33480651,
    126936990
   ],
-  "count": 5575,
+  "count": 5574,
   "empty": "20260929",
   "estimate": 4911,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261204",
   "model": 0,
   "name": "제주특별자치도 서귀포시",
-  "sha": "ee082cd01aeaa9932e2359cc807662ea7cf527751903d34dd9d7d3e10efab27a",
-  "size": 1224385
+  "sha": "71d33bb9add970c0fb531004b0fcf6d5556ad500722e417697e2b42a43bd54b9",
+  "size": 1224111
  },
  "_meta": {
   "cursor": 0,
