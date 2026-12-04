@@ -3002,10 +3002,10 @@
   "count": 354,
   "estimate": 328,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261204",
   "model": 0,
   "name": "전남광주통합특별시 함평군",
-  "sha": "8f67bfac97c919594f197097dc5ed24105430b2462196a8f1268f61dfa590333",
+  "sha": "bd1e8753c5b76aaaccf88edd0b17423c0be79cfb85a1a0cf4e539d4a24fdb811",
   "size": 76122
  },
  "5890000": {
@@ -3018,11 +3018,11 @@
   "count": 753,
   "estimate": 740,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261204",
   "model": 0,
   "name": "전남광주통합특별시 영광군",
-  "sha": "e1efe2103d29ae4fe60533d2bd0dc65b8648d070fecad97936374eab934fd7f0",
-  "size": 159530
+  "sha": "02ece09423ff0b7b8523299855bde7f5153c3bf86c5bc5c26cb43538aae8a9c3",
+  "size": 159567
  },
  "5895000": {
   "bbox": [
