@@ -605,15 +605,15 @@
    128991413
   ],
   "busan": true,
-  "count": 2379,
+  "count": 2383,
   "estimate": 2039,
   "geo": 2,
-  "last": "20261129",
+  "last": "20261205",
   "model": 0,
-  "model_ok": "20261129",
+  "model_ok": "20261205",
   "name": "부산광역시 강서구",
-  "sha": "bd196500d16e7bceba7e1cf990bbf5f740195f3ffc839e6960316a63dbb52342",
-  "size": 543268
+  "sha": "af5d6fbffdd4e2712eb518d79916617e8ce7060868d84c098735413060d7d889",
+  "size": 544142
  },
  "3370000": {
   "bbox": [
@@ -623,15 +623,15 @@
    129113892
   ],
   "busan": true,
-  "count": 2649,
+  "count": 2637,
   "estimate": 2406,
   "geo": 2,
-  "last": "20261129",
+  "last": "20261205",
   "model": 22,
-  "model_ok": "20261129",
+  "model_ok": "20261205",
   "name": "부산광역시 연제구",
-  "sha": "0540cca21a1da8f0c1dae9935c2c13a9ea29547274ec589be7e07d862361eb67",
-  "size": 583256
+  "sha": "c5d49d2da9fcaac2c5dc9cdf79e9e2684f708e93e647959c210aa817d2cfb076",
+  "size": 580864
  },
  "3380000": {
   "bbox": [
