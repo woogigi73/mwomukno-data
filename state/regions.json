@@ -2983,14 +2983,14 @@
    35157553,
    126535214
   ],
-  "count": 1464,
+  "count": 1466,
   "estimate": 1326,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261204",
   "model": 0,
   "name": "전남광주통합특별시 무안군",
-  "sha": "dbf927c477e7f640af17d3d1832d2b579ec0cb2a3440b2349c3238233a94ceed",
-  "size": 331032
+  "sha": "edc020cadf319b1feab912a41df1c30e335d1b382148ca541773b126fa4b6984",
+  "size": 331482
  },
  "5885000": {
   "bbox": [
@@ -3031,14 +3031,14 @@
    35460713,
    126910513
   ],
-  "count": 621,
+  "count": 620,
   "estimate": 546,
   "geo": 2,
-  "last": "20261127",
+  "last": "20261204",
   "model": 0,
   "name": "전남광주통합특별시 장성군",
-  "sha": "c0d60d912c0c207f350ecbd6ba22f3e776d3a6de38332655f03dc0836f94fbf7",
-  "size": 132310
+  "sha": "9be09c15a4d83bd5131fbcdacc3f3b56767170060f867af28ec6ac98fdea2ba0",
+  "size": 132088
  },
  "5900000": {
   "bbox": [
