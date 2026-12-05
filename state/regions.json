@@ -641,15 +641,15 @@
    129134501
   ],
   "busan": true,
-  "count": 3248,
+  "count": 3242,
   "estimate": 2864,
   "geo": 2,
-  "last": "20261130",
+  "last": "20261206",
   "model": 14,
-  "model_ok": "20261130",
+  "model_ok": "20261206",
   "name": "부산광역시 수영구",
-  "sha": "23f7947ce5c052210e8aa73fd3ca06b8996a2883ecb0402c0f1a47850f157e22",
-  "size": 722938
+  "sha": "5b407940352bd8ec2dcd562be05241ef664a9a4a4afe39b7dc33bf0955888ea5",
+  "size": 721715
  },
  "3390000": {
   "bbox": [
