@@ -118,14 +118,14 @@
    37652289,
    127068706
   ],
-  "count": 4336,
+  "count": 4332,
   "estimate": 3731,
   "geo": 2,
-  "last": "20261130",
+  "last": "20261206",
   "model": 0,
   "name": "서울특별시 성북구",
-  "sha": "3d6c9ec1ff7228b9f7e3237ff65a02deeea558e3ddf0f5cd9ef2ebb1d6e5dd03",
-  "size": 953751
+  "sha": "09f411240e0d265b65a83db22993b9785f75f102c8232901ee694ee048fe01ce",
+  "size": 952991
  },
  "3080000": {
   "bbox": [
