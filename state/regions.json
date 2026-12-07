@@ -374,14 +374,14 @@
    37538444,
    127157747
   ],
-  "count": 7316,
+  "count": 7299,
   "estimate": 7030,
   "geo": 2,
-  "last": "20261201",
+  "last": "20261207",
   "model": 0,
   "name": "서울특별시 송파구",
-  "sha": "d15dabb9f9621a9d72fe2c2c5e8b105aed20be321aab2d750e3b2cee890fa0c5",
-  "size": 1659036
+  "sha": "c6fc1f225fb0810cbac7a374499470b1b5bc4772b83ea0d080efb5c91337699b",
+  "size": 1655158
  },
  "3240000": {
   "bbox": [
@@ -390,14 +390,14 @@
    37577583,
    127180909
   ],
-  "count": 4559,
+  "count": 4549,
   "estimate": 3936,
   "geo": 2,
-  "last": "20261201",
+  "last": "20261207",
   "model": 0,
   "name": "서울특별시 강동구",
-  "sha": "c28ca04ad631801dad45d2deadc1da9555da39966e2fbfd5bc6330bce0e0240d",
-  "size": 1026380
+  "sha": "f6d7f2a790ee45e636b6eca5faa7a61577128b606f2076467d90ae269c481bb1",
+  "size": 1024191
  },
  "3250000": {
   "bbox": [
@@ -694,14 +694,14 @@
    35878095,
    128612814
   ],
-  "count": 3456,
+  "count": 3444,
   "estimate": 2982,
   "geo": 2,
-  "last": "20261201",
+  "last": "20261207",
   "model": 0,
   "name": "대구광역시 중구",
-  "sha": "f3713b9dfca6cdeab29caba58b1521056eb77a819f365735b50d1f543f8fae31",
-  "size": 746439
+  "sha": "7a8c9c40683bcbbf0f3d2127748150a0dd38206ce8b9a3b9d2b69b665d843121",
+  "size": 743800
  },
  "3420000": {
   "bbox": [
