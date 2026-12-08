@@ -934,14 +934,14 @@
    36418424,
    127537626
   ],
-  "count": 2975,
+  "count": 2971,
   "estimate": 2654,
   "geo": 2,
-  "last": "20261201",
+  "last": "20261208",
   "model": 0,
   "name": "대전광역시 동구",
-  "sha": "61d5b4d2c044c31b6bb06fbc991beda6bafd0a25cae41214425d98356811f480",
-  "size": 624118
+  "sha": "b63b8d071237efac6b937b996295d63ab6bf93356b3d562f1419cc3ff2581a91",
+  "size": 623317
  },
  "3650000": {
   "bbox": [
@@ -950,14 +950,14 @@
    36347252,
    127456530
   ],
-  "count": 3544,
+  "count": 3534,
   "estimate": 3216,
   "geo": 2,
-  "last": "20261201",
+  "last": "20261208",
   "model": 0,
   "name": "대전광역시 중구",
-  "sha": "68a52bc17e4bfc30eba3ec2dfae2551b9cce3e954e627bb7bd7f092ed3f89e90",
-  "size": 750577
+  "sha": "ea1d8f99c33cd2465988af7e620ab43ddf9079aecd7bb7135867eefcb0dc149c",
+  "size": 748414
  },
  "3660000": {
   "bbox": [
@@ -966,14 +966,14 @@
    36370366,
    127400899
   ],
-  "count": 6413,
+  "count": 6386,
   "estimate": 5778,
   "geo": 2,
-  "last": "20261201",
+  "last": "20261208",
   "model": 0,
   "name": "대전광역시 서구",
-  "sha": "011f605b627d4ba055189efe25eee7d6c77295203ca53c83e202e252a8fbcfd4",
-  "size": 1412400
+  "sha": "e58132fee8b90cafc9ccddf8edb20d23992126eb7376c880d176f2e49a7581fa",
+  "size": 1406752
  },
  "3670000": {
   "bbox": [
