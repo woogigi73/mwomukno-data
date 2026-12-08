@@ -1078,14 +1078,14 @@
    35718176,
    129358764
   ],
-  "count": 3688,
+  "count": 3681,
   "estimate": 3257,
   "geo": 2,
-  "last": "20261201",
+  "last": "20261208",
   "model": 0,
   "name": "울산광역시 울주군",
-  "sha": "02ba95132344d5c31fca6d385d257b9b3bff4f4d7e5dd31d546a00f6312838e2",
-  "size": 761426
+  "sha": "36cf1a47986858c7fd8712a3a1cd28a76b2fdb2caee3c98c9e9b724cf4efb739",
+  "size": 760092
  },
  "3740000": {
   "bbox": [
