@@ -982,14 +982,14 @@
    36472895,
    127414869
   ],
-  "count": 5710,
+  "count": 5692,
   "estimate": 5130,
   "geo": 2,
-  "last": "20261201",
+  "last": "20261208",
   "model": 0,
   "name": "대전광역시 유성구",
-  "sha": "dfa9de989c55e770a1294cff19dad48cfc7bb61a944b14e78a141e5ee3420b5e",
-  "size": 1305659
+  "sha": "efdaff3b11de8f615e02f2e2c44faefead04125477ac43eeaeef2f093f681f4e",
+  "size": 1301703
  },
  "3680000": {
   "bbox": [
@@ -998,14 +998,14 @@
    36470032,
    127475930
   ],
-  "count": 2424,
+  "count": 2422,
   "estimate": 2192,
   "geo": 2,
-  "last": "20261201",
+  "last": "20261208",
   "model": 0,
   "name": "대전광역시 대덕구",
-  "sha": "0061bd2d15a0379fcebc5db7e3d4831d43c90bd04f738f8c43152d583cccb943",
-  "size": 516589
+  "sha": "de11d43f695fb87065487d4c3fc311fe51ced41b6b42ec0c0ede1d1ed6eb87ff",
+  "size": 516143
  },
  "3690000": {
   "bbox": [
@@ -1014,14 +1014,14 @@
    35590205,
    129351515
   ],
-  "count": 2708,
+  "count": 2705,
   "estimate": 2412,
   "geo": 2,
-  "last": "20261201",
+  "last": "20261208",
   "model": 0,
   "name": "울산광역시 중구",
-  "sha": "52869b6652306d1a82b08f629a7b767211ff7df924e494de26c70b22823d3abe",
-  "size": 565953
+  "sha": "caa710a7198553b898cded30ac7af534930395cc645f7f1fbe9ea5ed76cfab0d",
+  "size": 565398
  },
  "3700000": {
   "bbox": [
