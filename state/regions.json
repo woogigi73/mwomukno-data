@@ -1174,14 +1174,14 @@
    37493757,
    126894877
   ],
-  "count": 2788,
+  "count": 2789,
   "estimate": 2436,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261209",
   "model": 0,
   "name": "경기도 광명시",
-  "sha": "81b120bea01f10ee7705fb71e95702abc9e7a4e20fbe969766d0a88fd74fbba9",
-  "size": 617054
+  "sha": "73fa907aa84dc1a42a69c82cdea7a1f9b0d769fbf895ae50e064c97cf1dfa7ea",
+  "size": 617262
  },
  "3910000": {
   "bbox": [
