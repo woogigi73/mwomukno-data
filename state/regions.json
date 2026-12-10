@@ -497,15 +497,15 @@
    129113933
   ],
   "busan": true,
-  "count": 3474,
+  "count": 3470,
   "estimate": 3087,
   "geo": 2,
-  "last": "20261205",
+  "last": "20261211",
   "model": 16,
-  "model_ok": "20261205",
+  "model_ok": "20261211",
   "name": "부산광역시 동래구",
-  "sha": "7e50f623091e6545831a08325fe67fdcd0874347ef8487736892991129db7989",
-  "size": 756946
+  "sha": "8723955689b6dd321ff88ad2ddbed2ade06288a48eb15785c3d82a2d2070885e",
+  "size": 756167
  },
  "3310000": {
   "bbox": [
@@ -515,15 +515,15 @@
    129123072
   ],
   "busan": true,
-  "count": 2959,
+  "count": 2953,
   "estimate": 2687,
   "geo": 2,
-  "last": "20261205",
+  "last": "20261211",
   "model": 6,
-  "model_ok": "20261205",
+  "model_ok": "20261211",
   "name": "부산광역시 남구",
-  "sha": "0b508624c460fb2c2750a73dffc4e0473694a081f159bbe20e2e30b4b200bfb0",
-  "size": 635453
+  "sha": "370eb8b667b8c3cdd4e2013f30af6e7989a1d59b7d74f043c773efc3df29d3b3",
+  "size": 634312
  },
  "3320000": {
   "bbox": [
@@ -533,15 +533,15 @@
    129049967
   ],
   "busan": true,
-  "count": 2605,
+  "count": 2602,
   "estimate": 2373,
   "geo": 2,
-  "last": "20261205",
+  "last": "20261211",
   "model": 0,
-  "model_ok": "20261205",
+  "model_ok": "20261211",
   "name": "부산광역시 북구",
-  "sha": "889fbc0be463e3f42d283dd795d0d6780a8b0df377fc6206c117b62540460426",
-  "size": 562637
+  "sha": "5680b88263bc9b1e2667fed18d9ddc6358262d32e306303f847c4ec8b32838f1",
+  "size": 562007
  },
  "3330000": {
   "bbox": [
@@ -551,15 +551,15 @@
    129206629
   ],
   "busan": true,
-  "count": 4802,
+  "count": 4794,
   "estimate": 4320,
   "geo": 2,
-  "last": "20261205",
+  "last": "20261211",
   "model": 25,
-  "model_ok": "20261205",
+  "model_ok": "20261211",
   "name": "부산광역시 해운대구",
-  "sha": "0473f8609ff8877dac11708fad2e1e086667047da9bfeb648dc03cf27a5cf08a",
-  "size": 1094062
+  "sha": "d40142618d9ecfc22ab3e9f710b60bdbc08c3a18aafb8db932a440e671d0aafd",
+  "size": 1092484
  },
  "3340000": {
   "bbox": [
@@ -569,15 +569,15 @@
    129011655
   ],
   "busan": true,
-  "count": 3292,
+  "count": 3290,
   "estimate": 3058,
   "geo": 2,
-  "last": "20261205",
+  "last": "20261211",
   "model": 1,
-  "model_ok": "20261205",
+  "model_ok": "20261211",
   "name": "부산광역시 사하구",
-  "sha": "563599cc8093038c420e95fbe2d3c5444fd4b92f111c5a4e0c8a089c6ecc43ca",
-  "size": 700001
+  "sha": "73fabec7e0ef4651d342d0cdae8de1489cd1e55b4e1332423119a12621027ec3",
+  "size": 699648
  },
  "3350000": {
   "bbox": [
@@ -587,15 +587,15 @@
    129127924
   ],
   "busan": true,
-  "count": 3157,
+  "count": 3141,
   "estimate": 2831,
   "geo": 2,
-  "last": "20261205",
+  "last": "20261211",
   "model": 61,
-  "model_ok": "20261205",
+  "model_ok": "20261211",
   "name": "부산광역시 금정구",
-  "sha": "6d75a1e902598df780bcfcae6621ccbf4b4f22ceb730db4b9fd3bbaf8ff0d4e2",
-  "size": 664922
+  "sha": "a6f66b861fd167c03dfc7bc0a80014b6cfd04f18f5229b9b7d998678c4148864",
+  "size": 662018
  },
  "3360000": {
   "bbox": [
@@ -605,15 +605,15 @@
    128991413
   ],
   "busan": true,
-  "count": 2383,
+  "count": 2381,
   "estimate": 2039,
   "geo": 2,
-  "last": "20261205",
+  "last": "20261211",
   "model": 0,
-  "model_ok": "20261205",
+  "model_ok": "20261211",
   "name": "부산광역시 강서구",
-  "sha": "af5d6fbffdd4e2712eb518d79916617e8ce7060868d84c098735413060d7d889",
-  "size": 544142
+  "sha": "30b6106674afb3b6ab6d6541af4e2c274fa5b2044dc06698246b81904d268ba2",
+  "size": 543610
  },
  "3370000": {
   "bbox": [
@@ -623,15 +623,15 @@
    129113892
   ],
   "busan": true,
-  "count": 2637,
+  "count": 2638,
   "estimate": 2406,
   "geo": 2,
-  "last": "20261205",
+  "last": "20261211",
   "model": 22,
-  "model_ok": "20261205",
+  "model_ok": "20261211",
   "name": "부산광역시 연제구",
-  "sha": "c5d49d2da9fcaac2c5dc9cdf79e9e2684f708e93e647959c210aa817d2cfb076",
-  "size": 580864
+  "sha": "1298294dd80aa0c29ea68adf93d439ccf248d86f660834377e43f6fa9f8f3317",
+  "size": 581010
  },
  "3380000": {
   "bbox": [
@@ -1270,14 +1270,14 @@
    37643888,
    127155840
   ],
-  "count": 2361,
+  "count": 2348,
   "estimate": 2146,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261211",
   "model": 0,
   "name": "경기도 구리시",
-  "sha": "bd46606ca0648ad2cc7299186e9860608d0c979963edd80a80b4a46f84cb58ba",
-  "size": 512899
+  "sha": "c5303ea26ab7cfb4485bd089b9744c8eedd65875424b9ed9e6143e80495186f4",
+  "size": 510520
  },
  "3990000": {
   "bbox": [
