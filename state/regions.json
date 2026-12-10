@@ -407,15 +407,15 @@
    129042146
   ],
   "busan": true,
-  "count": 2335,
+  "count": 2334,
   "estimate": 2157,
   "geo": 2,
-  "last": "20261205",
+  "last": "20261211",
   "model": 17,
-  "model_ok": "20261205",
+  "model_ok": "20261211",
   "name": "부산광역시 중구",
-  "sha": "611c4e871edff31e85a6058f0a8feed895d0f730b902aa7086905ccdd4959350",
-  "size": 497460
+  "sha": "7e4d5df69ac01ef078e998aa42a36cf36e2b80d5db3bf317a35457fc6776bcae",
+  "size": 497117
  },
  "3260000": {
   "bbox": [
@@ -464,12 +464,12 @@
   "count": 1380,
   "estimate": 1225,
   "geo": 2,
-  "last": "20261205",
+  "last": "20261211",
   "model": 3,
-  "model_ok": "20261205",
+  "model_ok": "20261211",
   "name": "부산광역시 영도구",
-  "sha": "bb1e2c0115be3d88d6d4e1d5c36fb8a3271c51e5e2cee05ad935dddb4dba88af",
-  "size": 295200
+  "sha": "61299f55511afed2e47bed69420b6b22ce00bc667583790fba58eb495102e8dc",
+  "size": 295205
  },
  "3290000": {
   "bbox": [
@@ -479,15 +479,15 @@
    129079247
   ],
   "busan": true,
-  "count": 6132,
+  "count": 6127,
   "estimate": 5556,
   "geo": 2,
-  "last": "20261205",
-  "model": 65,
-  "model_ok": "20261205",
+  "last": "20261211",
+  "model": 64,
+  "model_ok": "20261211",
   "name": "부산광역시 부산진구",
-  "sha": "9e28ea437495483baae3258fa2219482ad5044e90f007a1023e3f530ded2a8b4",
-  "size": 1356809
+  "sha": "3e73bf4726360f5900f065594a9fcbb0779b94ed9edf3dd729d99b2eec28f932",
+  "size": 1355600
  },
  "3300000": {
   "bbox": [
