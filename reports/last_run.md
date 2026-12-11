@@ -1,6 +1,6 @@
-# 데이터 갱신 보고서 (2026-12-12 02:58 KST)
+# 데이터 갱신 보고서 (2026-12-12 03:37 KST)
 
-- 오늘 이미 쓴 호출: {'general': 415, 'rest': 94, 'model': 3, 'kakao': 0, 'blog': 0}
+- 오늘 이미 쓴 호출: {'general': 450, 'rest': 94, 'model': 3, 'kakao': 0, 'blog': 0}
   · 4050000 실패: HTTP 429 {
   "OpenAPI_ServiceResponse": {
     "cmmMsgHeader": {
@@ -156,7 +156,11 @@
     "cmmMsgHeader": {
       "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
       "returnAuthMsg": "일일 서비스 요청제한 횟
-  · 5070000 실패: URLError: <urlopen error _ssl.c:983: The handshake operation timed out> 
+  · 5070000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
   · 5080000 실패: HTTP 429 {
   "OpenAPI_ServiceResponse": {
     "cmmMsgHeader": {
@@ -176,4 +180,4 @@
 ## 요약
 - 이번 실행에서 갱신한 지역: 0
 - 데이터가 있는 지역: 193/193
-- 오늘 호출 수: 일반 450/8500, 휴게 94/8500, 모범 3/900, 카카오 0/60000, 블로그 0/29500
+- 오늘 호출 수: 일반 485/8500, 휴게 94/8500, 모범 3/900, 카카오 0/60000, 블로그 0/29500
