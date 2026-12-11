@@ -1,16 +1,160 @@
-# 데이터 갱신 보고서 (2026-12-12 04:55 KST)
+# 데이터 갱신 보고서 (2026-12-12 05:34 KST)
 
-- 오늘 이미 쓴 호출: {'general': 521, 'rest': 94, 'model': 3, 'kakao': 0, 'blog': 0}
-  · 4050000 실패: URLError: <urlopen error timed out> 
-  · 4070000 실패: URLError: <urlopen error timed out> 
-  · 4080000 실패: URLError: <urlopen error timed out> 
-  · 4090000 실패: URLError: <urlopen error timed out> 
-  · 4140000 실패: URLError: <urlopen error timed out> 
-  · 4160000 실패: URLError: <urlopen error timed out> 
-  · 4170000 실패: URLError: <urlopen error timed out> 
-  · 4390000 실패: URLError: <urlopen error timed out> 
+- 오늘 이미 쓴 호출: {'general': 529, 'rest': 94, 'model': 3, 'kakao': 0, 'blog': 0}
+  · 4050000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4070000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4080000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4090000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4140000 실패: URLError: <urlopen error _ssl.c:983: The handshake operation timed out> 
+  · 4160000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4170000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4390000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4400000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4420000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4430000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4440000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4450000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4460000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4470000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4480000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4490000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4510000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4520000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4530000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4540000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4550000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4570000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4580000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4590000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4600000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4610000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 4620000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 5020000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 5050000 실패: URLError: <urlopen error _ssl.c:983: The handshake operation timed out> 
+  · 5060000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
+  · 5070000 실패: HTTP 429 {
+  "OpenAPI_ServiceResponse": {
+    "cmmMsgHeader": {
+      "errMsg": "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR",
+      "returnAuthMsg": "일일 서비스 요청제한 횟
 
 ## 요약
 - 이번 실행에서 갱신한 지역: 0
 - 데이터가 있는 지역: 193/193
-- 오늘 호출 수: 일반 529/8500, 휴게 94/8500, 모범 3/900, 카카오 0/60000, 블로그 0/29500
+- 오늘 호출 수: 일반 561/8500, 휴게 94/8500, 모범 3/900, 카카오 0/60000, 블로그 0/29500
