@@ -641,15 +641,15 @@
    129134501
   ],
   "busan": true,
-  "count": 3242,
+  "count": 3234,
   "estimate": 2864,
   "geo": 2,
-  "last": "20261206",
+  "last": "20261212",
   "model": 14,
-  "model_ok": "20261206",
+  "model_ok": "20261212",
   "name": "부산광역시 수영구",
-  "sha": "1e71242c87b93427958cfda97ce2cfca1ceb634d2480794c0c5f07693ecb7716",
-  "size": 721740
+  "sha": "204dd99fff6a4df70417cde5279fdf1b18905ad9eae940c061c3b33d9bdd944a",
+  "size": 720124
  },
  "3390000": {
   "bbox": [
@@ -659,15 +659,15 @@
    129016376
   ],
   "busan": true,
-  "count": 2707,
+  "count": 2706,
   "estimate": 2441,
   "geo": 2,
-  "last": "20261206",
+  "last": "20261212",
   "model": 45,
-  "model_ok": "20261206",
+  "model_ok": "20261212",
   "name": "부산광역시 사상구",
-  "sha": "94c4656f084fcfc6b4d3ad9ada0e6d5745618bef7e48623779866d167e7cf385",
-  "size": 572336
+  "sha": "459f7b3efce392db4a7480faa1c2e74d9684242fadd542e1a89b31609a275de7",
+  "size": 572000
  },
  "3400000": {
   "bbox": [
