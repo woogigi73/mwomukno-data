@@ -1558,14 +1558,14 @@
    36418441,
    127824631
   ],
-  "count": 889,
+  "count": 888,
   "estimate": 813,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261212",
   "model": 0,
   "name": "충청북도 옥천군",
-  "sha": "4c32bc0357e66d4201bafdbbce2b3bf01b3265264f93449ef7df68da6dcbbaf1",
-  "size": 176428
+  "sha": "2b0311954f0cf31689d5ea70f88eccbdbb97be08e9abb04cb181204a0a4df694",
+  "size": 176237
  },
  "4440000": {
   "bbox": [
@@ -1574,14 +1574,14 @@
    36288612,
    128016997
   ],
-  "count": 789,
+  "count": 792,
   "estimate": 743,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261212",
   "model": 0,
   "name": "충청북도 영동군",
-  "sha": "c9dbfec3f0aad2011bf1b2ad02615662c83d8d7397f42a52728b91bff6777d55",
-  "size": 155400
+  "sha": "36a96412e0977298cf063c122a2c0f459ba3739c5397a8067ee71e2455c0b083",
+  "size": 155895
  },
  "4450000": {
   "bbox": [
@@ -1590,14 +1590,14 @@
    37005398,
    127568397
   ],
-  "count": 1701,
+  "count": 1699,
   "estimate": 1593,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261212",
   "model": 0,
   "name": "충청북도 진천군",
-  "sha": "c14aa2317a6201f17c28fa1c328bbe70d0fea5ff1ae97eb0f4c708bb5e4a8bf1",
-  "size": 343394
+  "sha": "91f67d0280e28905eaa05f81e63164076fc515745f4de91d4d7ec5eae06bee80",
+  "size": 342908
  },
  "4460000": {
   "bbox": [
@@ -1609,10 +1609,10 @@
   "count": 733,
   "estimate": 664,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261212",
   "model": 0,
   "name": "충청북도 괴산군",
-  "sha": "dcb3de5ec758a74f12499df975da65086df0972f48fbe200af8a8525af675ba2",
+  "sha": "01341bdfdad0efd01d85228047e21e1eed386c8e48268f93c6e90d8619bc39de",
   "size": 145837
  },
  "4470000": {
