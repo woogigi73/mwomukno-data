@@ -1,11 +1,16 @@
-# 데이터 갱신 보고서 (2026-12-14 01:17 KST)
+# 데이터 갱신 보고서 (2026-12-14 01:57 KST)
 
-- 오늘 이미 쓴 호출: {'general': 84, 'rest': 0, 'model': 0, 'kakao': 0, 'blog': 0}
-  · 4490000 충청남도 천안시 서북구: 9718곳 (모범 0, 카카오 매칭 +0)
-  · 4510000 충청남도 보령시: 2188곳 (모범 0, 카카오 매칭 +0)
-  · 4520000 충청남도 아산시: 5294곳 (모범 0, 카카오 매칭 +0)
+- 오늘 이미 쓴 호출: {'general': 242, 'rest': 43, 'model': 0, 'kakao': 0, 'blog': 0}
+  · 4530000 실패: URLError: <urlopen error timed out> 
+  · 4570000 실패: URLError: <urlopen error timed out> 
+  · 4580000 실패: URLError: <urlopen error timed out> 
+  · 4590000 실패: URLError: <urlopen error timed out> 
+  · 4600000 실패: URLError: <urlopen error timed out> 
+  · 4610000 실패: URLError: <urlopen error timed out> 
+  · 4620000 실패: URLError: <urlopen error timed out> 
+  · 5020000 실패: URLError: <urlopen error timed out> 
 
 ## 요약
-- 이번 실행에서 갱신한 지역: 3
+- 이번 실행에서 갱신한 지역: 0
 - 데이터가 있는 지역: 193/193
-- 오늘 호출 수: 일반 242/8500, 휴게 43/8500, 모범 0/900, 카카오 0/60000, 블로그 0/29500
+- 오늘 호출 수: 일반 250/8500, 휴게 43/8500, 모범 0/900, 카카오 0/60000, 블로그 0/29500
