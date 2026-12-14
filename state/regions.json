@@ -2134,14 +2134,14 @@
    36120518,
    128630380
   ],
-  "count": 2099,
+  "count": 2097,
   "estimate": 1899,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261214",
   "model": 0,
   "name": "경상북도 칠곡군",
-  "sha": "70812f0b094a5bdba402eebdc8c814ab7eb229a3c45ef7fffc6d5ff01a9b7943",
-  "size": 418641
+  "sha": "8bfe79c47801f6ee8a08d2b9cc1dc35bdccd421febd7b1e8cd67bc4c7faa24f7",
+  "size": 418386
  },
  "5230000": {
   "bbox": [
@@ -2150,14 +2150,14 @@
    36826241,
    128595775
   ],
-  "count": 819,
+  "count": 813,
   "estimate": 749,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261214",
   "model": 0,
   "name": "경상북도 예천군",
-  "sha": "bc6c6214e6f67b22fb843a9f9325cc0b71c9911fdf1f72e6009a693d2609fdaa",
-  "size": 167747
+  "sha": "d9da86d7ea307c5d85d644fa715ed94fb02eede0202bff61273a00fc74a1f623",
+  "size": 166618
  },
  "5240000": {
   "bbox": [
@@ -2166,14 +2166,14 @@
    37061526,
    129119666
   ],
-  "count": 515,
+  "count": 516,
   "estimate": 478,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261214",
   "model": 0,
   "name": "경상북도 봉화군",
-  "sha": "7e595a589bc55c74160831af95e4abe4d610f55639445c35b9ccec51f39a7c51",
-  "size": 100171
+  "sha": "cb021855f9ba49dd53f0b8c5aa4b39d45f8596a64865fe86aa1f6d96dae2f3e1",
+  "size": 100413
  },
  "5250000": {
   "bbox": [
@@ -2185,11 +2185,11 @@
   "count": 1100,
   "estimate": 1007,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261214",
   "model": 0,
   "name": "경상북도 울진군",
-  "sha": "6e9b9bb9518279ccc057bc22f7ac2df4386a25df25066130efd49b1e55271648",
-  "size": 224083
+  "sha": "dbb265a270201c6a1166195c3f01d589e40f18591a4dbf4a295e6bbed13f6c51",
+  "size": 224076
  },
  "5260000": {
   "bbox": [
@@ -2198,14 +2198,14 @@
    38422105,
    130911659
   ],
-  "count": 327,
+  "count": 326,
   "estimate": 309,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261214",
   "model": 0,
   "name": "경상북도 울릉군",
-  "sha": "e7dfd588211c322e8b09cfd613e516afd2d0f529a897dee8f5b1a3b8c0472f71",
-  "size": 57266
+  "sha": "6fccb8a899213e48d87ae38b0a5932361b8f89461f7abce75b5d8e0ca920a91e",
+  "size": 57100
  },
  "5310000": {
   "bbox": [
