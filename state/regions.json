@@ -2262,14 +2262,14 @@
    35380531,
    129000584
   ],
-  "count": 8616,
+  "count": 8592,
   "estimate": 7685,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261215",
   "model": 0,
   "name": "경상남도 김해시",
-  "sha": "37825bbaff8dacc09ad86a081a59954ffe5a1f3eff01b3130cc779b7c70d8ae6",
-  "size": 1817066
+  "sha": "19f6a7fe22f32efe645f0513fd774fc19d4055202425cf97e1ecafa164a4f8b8",
+  "size": 1812368
  },
  "5360000": {
   "bbox": [
@@ -2278,14 +2278,14 @@
    35611077,
    128996105
   ],
-  "count": 1905,
+  "count": 1901,
   "estimate": 1707,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261215",
   "model": 0,
   "name": "경상남도 밀양시",
-  "sha": "c034dadf90bbd1ba7b4c6b22501f0b0ee47c2c81b6bebda060c3c7eacee41eef",
-  "size": 385591
+  "sha": "a2b94be68bb6e2ef1be9afdbb253cabe9c5c55ac149ca76cdb7ca06d87a34d1b",
+  "size": 384796
  },
  "5370000": {
   "bbox": [
