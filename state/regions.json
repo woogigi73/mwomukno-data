@@ -2358,14 +2358,14 @@
    35639614,
    128649251
   ],
-  "count": 1138,
+  "count": 1133,
   "estimate": 1050,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261215",
   "model": 0,
   "name": "경상남도 창녕군",
-  "sha": "d848f895da97f38a45db11017d1ff526190ff3ebb437dc6eec30bbda6badc60c",
-  "size": 223879
+  "sha": "dbd413f02f5b71afbefe003dc59a78c83cab7e84def9a5da5f45c4053ec1b5e2",
+  "size": 222863
  },
  "5420000": {
   "bbox": [
@@ -2374,14 +2374,14 @@
    35109284,
    128496803
   ],
-  "count": 911,
+  "count": 905,
   "estimate": 840,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261215",
   "model": 0,
   "name": "경상남도 고성군",
-  "sha": "d7f2b7e3202d5f0fd80c035fee5334b8668f4a4f803d41cd6eaea3f8b17f74c3",
-  "size": 184248
+  "sha": "3353bd6d552962b11d6dce3932cbd9ea145ee35e51821f7a46f48597af9f4d5e",
+  "size": 182984
  },
  "5430000": {
   "bbox": [
@@ -2393,11 +2393,11 @@
   "count": 1017,
   "estimate": 924,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261215",
   "model": 0,
   "name": "경상남도 남해군",
-  "sha": "0bf7c0a51a2f244cda766bbd1f9c99acf1aa813b8642c310b92354b57786cc6f",
-  "size": 207370
+  "sha": "dfd3c89d13f76f4a9acec09d55a021b0b1369d68824ce2450a6cb130c648a8a8",
+  "size": 207313
  },
  "5440000": {
   "bbox": [
@@ -2409,11 +2409,11 @@
   "count": 888,
   "estimate": 826,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261215",
   "model": 0,
   "name": "경상남도 하동군",
-  "sha": "dfef4d5a63b7ca9e7b242ab06ca7a6ff5cae928c148016e98b3ffc81764921f0",
-  "size": 175383
+  "sha": "936b4ca3f463b0b9876c439c8741f6c9eac363891518ef93f5632bae91aab84e",
+  "size": 175390
  },
  "5450000": {
   "bbox": [
@@ -2425,11 +2425,11 @@
   "count": 689,
   "estimate": 612,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261215",
   "model": 0,
   "name": "경상남도 산청군",
-  "sha": "c7be5b2dca8401dfd6e86b06fc6bdb232637bbfdd2ba7b76657c0c61a05b0c22",
-  "size": 138231
+  "sha": "ad9f2a81699b06112ce05e85f9dca16854ea5bf5272ebb77c49898b1091d89c8",
+  "size": 138252
  },
  "5460000": {
   "bbox": [
