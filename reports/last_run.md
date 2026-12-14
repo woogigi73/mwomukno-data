@@ -1,16 +1,12 @@
-# 데이터 갱신 보고서 (2026-12-15 02:50 KST)
+# 데이터 갱신 보고서 (2026-12-15 03:29 KST)
 
-- 오늘 이미 쓴 호출: {'general': 197, 'rest': 38, 'model': 0, 'kakao': 0, 'blog': 0}
-  · 5380000 실패: URLError: <urlopen error timed out> 
-  · 5390000 실패: URLError: <urlopen error timed out> 
-  · 5400000 실패: URLError: <urlopen error timed out> 
-  · 5410000 실패: URLError: <urlopen error timed out> 
-  · 5420000 실패: URLError: <urlopen error timed out> 
-  · 5430000 실패: URLError: <urlopen error timed out> 
-  · 5440000 실패: URLError: <urlopen error timed out> 
-  · 5450000 실패: URLError: <urlopen error timed out> 
+- 오늘 이미 쓴 호출: {'general': 205, 'rest': 38, 'model': 0, 'kakao': 0, 'blog': 0}
+  · 5380000 경상남도 양산시: 5727곳 (모범 0, 카카오 매칭 +0)
+  · 5390000 경상남도 의령군: 420곳 (모범 0, 카카오 매칭 +0)
+  · 5400000 경상남도 함안군: 1027곳 (모범 0, 카카오 매칭 +0)
+  · 5410000 실패: RemoteDisconnected: Remote end closed connection without response 
 
 ## 요약
-- 이번 실행에서 갱신한 지역: 0
+- 이번 실행에서 갱신한 지역: 3
 - 데이터가 있는 지역: 193/193
-- 오늘 호출 수: 일반 205/8500, 휴게 38/8500, 모범 0/900, 카카오 0/60000, 블로그 0/29500
+- 오늘 호출 수: 일반 280/8500, 휴게 58/8500, 모범 0/900, 카카오 0/60000, 블로그 0/29500

@@ -2310,14 +2310,14 @@
    35523927,
    129200887
   ],
-  "count": 5735,
+  "count": 5727,
   "estimate": 5210,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261215",
   "model": 0,
   "name": "경상남도 양산시",
-  "sha": "9f4cc453652a3b6b6d7bf171201edeec3c7abd12b2074901df7ab67b5def42fc",
-  "size": 1192158
+  "sha": "9078fd8aa7687b4cf8c3693065426ec4b7107fa6dfcedf231f90e7248296d629",
+  "size": 1190188
  },
  "5390000": {
   "bbox": [
@@ -2329,11 +2329,11 @@
   "count": 420,
   "estimate": 395,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261215",
   "model": 0,
   "name": "경상남도 의령군",
-  "sha": "db959e8e938c5089259601417662841cab4f918b472648efd9a680a608aa01cf",
-  "size": 83387
+  "sha": "1db9e1d090f2daf4cea3bae5b47b1fcfd95cfb211faf99c3a4a39b75d18d5196",
+  "size": 83316
  },
  "5400000": {
   "bbox": [
@@ -2342,14 +2342,14 @@
    35387346,
    128573471
   ],
-  "count": 1028,
+  "count": 1027,
   "estimate": 931,
   "geo": 2,
-  "last": "20261203",
+  "last": "20261215",
   "model": 0,
   "name": "경상남도 함안군",
-  "sha": "ff18756e9bed869dc27c5295e6fa85ffc3ea21a5c93ad1b49f60396dd02cd862",
-  "size": 205723
+  "sha": "67e601b6c1a40287021c84bb56ecd3f43c81d3542ba69a32f1fe28e177a77b95",
+  "size": 205446
  },
  "5410000": {
   "bbox": [
