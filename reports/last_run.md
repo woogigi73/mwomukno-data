@@ -1,13 +1,16 @@
-# 데이터 갱신 보고서 (2026-12-15 10:52 KST)
+# 데이터 갱신 보고서 (2026-12-15 11:33 KST)
 
-- 오늘 이미 쓴 호출: {'general': 972, 'rest': 170, 'model': 0, 'kakao': 0, 'blog': 0}
-  · 5540000 경기도 광주시: 3325곳 (모범 0, 카카오 매칭 +0)
-  · 5570000 충청북도 증평군: 697곳 (모범 0, 카카오 매칭 +0)
-  · 5580000 충청남도 계룡시: 539곳 (모범 0, 카카오 매칭 +0)
-  · 5590000 경기도 양주시: 3549곳 (모범 0, 카카오 매칭 +0)
-  · 5600000 경기도 포천시: 3516곳 (모범 0, 카카오 매칭 +0)
+- 오늘 이미 쓴 호출: {'general': 1121, 'rest': 207, 'model': 0, 'kakao': 0, 'blog': 0}
+  · 5670000 실패: URLError: <urlopen error timed out> 
+  · 5690000 실패: URLError: <urlopen error timed out> 
+  · 5700000 실패: URLError: <urlopen error timed out> 
+  · 5710000 실패: URLError: <urlopen error timed out> 
+  · 5780000 실패: URLError: <urlopen error timed out> 
+  · 5785000 실패: URLError: <urlopen error timed out> 
+  · 5790000 실패: URLError: <urlopen error timed out> 
+  · 5795000 실패: URLError: <urlopen error timed out> 
 
 ## 요약
-- 이번 실행에서 갱신한 지역: 5
+- 이번 실행에서 갱신한 지역: 0
 - 데이터가 있는 지역: 193/193
-- 오늘 호출 수: 일반 1121/8500, 휴게 207/8500, 모범 0/900, 카카오 0/60000, 블로그 0/29500
+- 오늘 호출 수: 일반 1129/8500, 휴게 207/8500, 모범 0/900, 카카오 0/60000, 블로그 0/29500
