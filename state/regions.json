@@ -2518,14 +2518,14 @@
    36851047,
    127652769
   ],
-  "count": 697,
+  "count": 696,
   "estimate": 651,
   "geo": 2,
-  "last": "20261215",
+  "last": "20261221",
   "model": 0,
   "name": "충청북도 증평군",
-  "sha": "0f46e9a55c93884ab5c45c1550c45f0e29bd32a1f0076e7a8ef038eeb451dcf9",
-  "size": 142317
+  "sha": "e6d8bf365d174ec5eb27115d0a00c63a855ab4854bbc82766b0f2024193114b0",
+  "size": 142124
  },
  "5580000": {
   "bbox": [
@@ -2537,11 +2537,11 @@
   "count": 539,
   "estimate": 500,
   "geo": 2,
-  "last": "20261215",
+  "last": "20261221",
   "model": 0,
   "name": "충청남도 계룡시",
-  "sha": "1ab12ef0ef876eeb12e0a0a1dcf9dfd158a812593474d16a62f8af54fc105652",
-  "size": 114620
+  "sha": "c12fe7328724d7aea17d7ef691d7d26bf20a73baf7a95eb8e3b982aa67bb510e",
+  "size": 114628
  },
  "5590000": {
   "bbox": [
@@ -2550,14 +2550,14 @@
    37930448,
    127113191
   ],
-  "count": 3549,
+  "count": 3544,
   "estimate": 3143,
   "geo": 2,
-  "last": "20261215",
+  "last": "20261221",
   "model": 0,
   "name": "경기도 양주시",
-  "sha": "4e41b04e376a5896f57bba3a812c1a24c68b904d41b29c726de3afaa35a9c863",
-  "size": 757424
+  "sha": "5258aa68fa7ee27b0ffc0f33973bbf458bae451f9e910b08ce2f6fa7ff1a7a87",
+  "size": 756417
  },
  "5600000": {
   "bbox": [
@@ -2566,14 +2566,14 @@
    38171747,
    127421030
   ],
-  "count": 3516,
+  "count": 3519,
   "estimate": 3254,
   "geo": 2,
-  "last": "20261215",
+  "last": "20261221",
   "model": 0,
   "name": "경기도 포천시",
-  "sha": "7d237797da7f71ac034f260f58b53b419b5558883680d9e7fa3970b4a69106c3",
-  "size": 689538
+  "sha": "e9a440a0ed483543a060a8f6dfe40658cabd61db06eca2168cc4cb8c3bee968b",
+  "size": 689937
  },
  "5670000": {
   "bbox": [
