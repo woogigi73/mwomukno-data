@@ -1,16 +1,11 @@
-# 데이터 갱신 보고서 (2026-12-21 07:38 KST)
+# 데이터 갱신 보고서 (2026-12-21 08:17 KST)
 
-- 오늘 이미 쓴 호출: {'general': 775, 'rest': 175, 'model': 0, 'kakao': 0, 'blog': 0}
-  · 5670000 실패: URLError: <urlopen error timed out> 
-  · 5690000 실패: URLError: <urlopen error timed out> 
-  · 5700000 실패: URLError: <urlopen error timed out> 
-  · 5710000 실패: URLError: <urlopen error timed out> 
-  · 5780000 실패: URLError: <urlopen error timed out> 
-  · 5785000 실패: URLError: <urlopen error timed out> 
-  · 5790000 실패: URLError: <urlopen error timed out> 
-  · 5795000 실패: URLError: <urlopen error timed out> 
+- 오늘 이미 쓴 호출: {'general': 783, 'rest': 175, 'model': 0, 'kakao': 0, 'blog': 0}
+  · 5670000 실패: TimeoutError: The read operation timed out 
+  · 5690000 세종특별자치시 나성동: 4416곳 (모범 0, 카카오 매칭 +0)
+  · 5700000 경기도 여주시: 2225곳 (모범 0, 카카오 매칭 +0)
 
 ## 요약
-- 이번 실행에서 갱신한 지역: 0
+- 이번 실행에서 갱신한 지역: 2
 - 데이터가 있는 지역: 193/193
-- 오늘 호출 수: 일반 783/8500, 휴게 175/8500, 모범 0/900, 카카오 0/60000, 블로그 0/29500
+- 오늘 호출 수: 일반 886/8500, 휴게 194/8500, 모범 0/900, 카카오 0/60000, 블로그 0/29500
