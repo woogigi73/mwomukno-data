@@ -6,14 +6,14 @@
    37620091,
    127023046
   ],
-  "count": 7269,
+  "count": 7272,
   "estimate": 6637,
   "geo": 2,
-  "last": "20261216",
+  "last": "20261222",
   "model": 0,
   "name": "서울특별시 종로구",
-  "sha": "a9cd9e6dbd55ef52e059958ae0d17301e63dc8eeb47f43f0c8dcf948877a4448",
-  "size": 1568674
+  "sha": "63a72bfc23feca979cd93a657247564c1954202a91f3f84383eaad04ea7bf052",
+  "size": 1568976
  },
  "3010000": {
   "bbox": [
@@ -22,14 +22,14 @@
    37570978,
    127025888
   ],
-  "count": 7122,
+  "count": 7093,
   "estimate": 6269,
   "geo": 2,
-  "last": "20261216",
+  "last": "20261222",
   "model": 0,
   "name": "서울특별시 중구",
-  "sha": "28a77e6539a5ddcb241e24debede3bfe821e026763f2e5ca41d94a9dbbd38aa4",
-  "size": 1541829
+  "sha": "11056659a801dfa1c2a172502227a97008219b2dec9c5a9276e8e28cd620b8fc",
+  "size": 1536513
  },
  "3020000": {
   "bbox": [
@@ -38,14 +38,14 @@
    37554936,
    127013007
   ],
-  "count": 5434,
+  "count": 5432,
   "estimate": 5115,
   "geo": 2,
-  "last": "20261216",
+  "last": "20261222",
   "model": 0,
   "name": "서울특별시 용산구",
-  "sha": "a0c0777755d5d4cde55c0842c4043bc4ad7d97cbbf049838442b7f7a3ada1ae0",
-  "size": 1201183
+  "sha": "7f56f9fc961efc230e4d621544f899ceb4274fffa3dfd6b4fa6b99205a1cef2f",
+  "size": 1200886
  },
  "3030000": {
   "bbox": [
@@ -54,14 +54,14 @@
    37571527,
    127072216
   ],
-  "count": 4376,
+  "count": 4375,
   "estimate": 3935,
   "geo": 2,
-  "last": "20261216",
+  "last": "20261222",
   "model": 0,
   "name": "서울특별시 성동구",
-  "sha": "2e0ae47a3fd348663b5c049691eac57910c704cf3770e4f762b662cb2bbc3bd3",
-  "size": 990417
+  "sha": "f96021fbc6cac2300cb40e10676fea5de689ced10ed62d943955b14837d49702",
+  "size": 990095
  },
  "3040000": {
   "bbox": [
