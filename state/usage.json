@@ -1,9 +1,9 @@
 {
- "blog": 0,
+ "blog": 1,
  "blog_stop": "",
  "date": "20261221",
- "general": 1794,
- "kakao": 0,
+ "general": 1796,
+ "kakao": 11,
  "model": 0,
  "model_fail": "",
  "rest": 405

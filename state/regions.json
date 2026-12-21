@@ -12,8 +12,8 @@
   "last": "20261216",
   "model": 0,
   "name": "서울특별시 종로구",
-  "sha": "fb291393091272cd8d30507125b7a670891bd0aef96838a3d9f18ad6edc3fdde",
-  "size": 1568674
+  "sha": "f5f8b865498a038bc59a4816c3451f022bd320b9ca243287f35e2e9880e3b463",
+  "size": 1568685
  },
  "3010000": {
   "bbox": [
@@ -28,7 +28,7 @@
   "last": "20261216",
   "model": 0,
   "name": "서울특별시 중구",
-  "sha": "87008105fd3e3decdfe18cc5648c3dcc7ddb843a7001538a57deb720a41ddb67",
+  "sha": "901229304f28ab5e1a52fa4bf217c23deb6815f6c1f4c4b897b1a5fbaa82d003",
   "size": 1541829
  },
  "3020000": {
@@ -44,8 +44,8 @@
   "last": "20261216",
   "model": 0,
   "name": "서울특별시 용산구",
-  "sha": "d505c1cd25410f9f42c753e2990e9bb46831e0232bfc30452d7af1bf23e67b5a",
-  "size": 1201183
+  "sha": "aaad2e42e6088bf6beb2486278f4a6abd346215b4f567034e4bd79772eaae129",
+  "size": 1201227
  },
  "3030000": {
   "bbox": [
@@ -76,8 +76,8 @@
   "last": "20261216",
   "model": 0,
   "name": "서울특별시 광진구",
-  "sha": "83bf46a3a34eebc8929a5e0d7b4d625e012d0a251dd67c1c64b1dc5cb9b74003",
-  "size": 1033443
+  "sha": "0766d5f4906dec661888d410c8d06b0336a34e4c94d83b51ca4fc7d48695922f",
+  "size": 1033473
  },
  "3050000": {
   "bbox": [
@@ -92,8 +92,8 @@
   "last": "20261221",
   "model": 0,
   "name": "서울특별시 동대문구",
-  "sha": "7c07e673787a1f8069645d983802a580d3e842e84236f15446e92ca910f0ce4b",
-  "size": 956914
+  "sha": "fb9716c9870aef9c924e55cb3a1a1e14088f02e12f4a2656d18ce2e8e261a607",
+  "size": 956900
  },
  "3060000": {
   "bbox": [
@@ -108,8 +108,8 @@
   "last": "20261221",
   "model": 0,
   "name": "서울특별시 중랑구",
-  "sha": "ef8efe792290352f63fd2328596e664c506af18ced86c41a882ea03feba8a971",
-  "size": 827078
+  "sha": "74d775c8609e6ac283e98f611167f0eaef6b8ec6882b1876f482a0a1f93ea325",
+  "size": 827094
  },
  "3070000": {
   "bbox": [
@@ -414,8 +414,8 @@
   "model": 17,
   "model_ok": "20261218",
   "name": "부산광역시 중구",
-  "sha": "555a0f6d6a257e5b5b01566920605d724ba11bd08cdd24a4519cac6e067cf0ba",
-  "size": 497251
+  "sha": "3fc1b74a5162cb62535e9fd00d656041f510227edf69e867fe5bf36fef678b67",
+  "size": 497262
  },
  "3260000": {
   "bbox": [
@@ -450,7 +450,7 @@
   "model": 30,
   "model_ok": "20261218",
   "name": "부산광역시 동구",
-  "sha": "3c3d7d7fded57a44f476332698269fcc124848112021de70304d84cfe633aea3",
+  "sha": "20233ed6670c8f0e1af388b0ee80fe1169983fb5e824c8c564eead859fd2c277",
   "size": 318457
  },
  "3280000": {
@@ -486,7 +486,7 @@
   "model": 64,
   "model_ok": "20261218",
   "name": "부산광역시 부산진구",
-  "sha": "aa49fe25acda390b195db1c3b6596118b1b7faa8bef8cd27dfeb459ebdda39fd",
+  "sha": "f8cafb7024ab7d720532c296de9e4c114dda1ff036c5f02b48aa3666b9bdbddd",
   "size": 1354845
  },
  "3300000": {
@@ -504,7 +504,7 @@
   "model": 16,
   "model_ok": "20261218",
   "name": "부산광역시 동래구",
-  "sha": "c67f1b8f42d7443b56ded9c8ba2d436e9f25ed5c54a897fbb74a028a2039d210",
+  "sha": "d61e1742003577442e4cc7019a93bce1ac049bd8a213eabc911a887ab19bcb99",
   "size": 756439
  },
  "3310000": {
@@ -522,7 +522,7 @@
   "model": 6,
   "model_ok": "20261218",
   "name": "부산광역시 남구",
-  "sha": "f2a616a672e98214cc5e835e783c969689a81d56b5dfd1f7be4a4e4dd43e1a0b",
+  "sha": "1006b2535cea35f936b172726425778d0efd1a448ccf5c02691e070fa61f3cc5",
   "size": 634309
  },
  "3320000": {
@@ -540,8 +540,8 @@
   "model": 0,
   "model_ok": "20261218",
   "name": "부산광역시 북구",
-  "sha": "38ed04edb50b2425cc95880a7c9f04edc8bd44b0b5afd7e1846d69f15852113e",
-  "size": 561422
+  "sha": "eed2d2104c722b7d4298a50ca74b341fa3f591ff8e27d7b56108f88e251f9585",
+  "size": 561414
  },
  "3330000": {
   "bbox": [
@@ -558,8 +558,8 @@
   "model": 25,
   "model_ok": "20261218",
   "name": "부산광역시 해운대구",
-  "sha": "b16d736b77d7d1f4ab1ce4b763c945388d11f71d75e3512796f2123633fe962a",
-  "size": 1091404
+  "sha": "4489494660f6c71f95f2b2a2dbc056e625a44aafc3c44bf3bb5a783c5030af07",
+  "size": 1091410
  },
  "3340000": {
   "bbox": [
@@ -594,7 +594,7 @@
   "model": 61,
   "model_ok": "20261218",
   "name": "부산광역시 금정구",
-  "sha": "8ff66445fd552a762418eb9057d094c4bc88093d1e20f61838f2a99f2306c293",
+  "sha": "17b98dfb07bf2c44f6d5240c40b9ffd61ebc4f5c9da7a25892540f2bb56cfdf7",
   "size": 660725
  },
  "3360000": {
@@ -666,8 +666,8 @@
   "model": 45,
   "model_ok": "20261218",
   "name": "부산광역시 사상구",
-  "sha": "78a36fe02df1d744a9eb815f218f53082978ba98844dafea1d0fe080b57140dc",
-  "size": 572330
+  "sha": "da30bfd5fcefb36a3db9d979b5fb8d7a26f70ec74870893188f5ffee0f63d697",
+  "size": 572338
  },
  "3400000": {
   "bbox": [
