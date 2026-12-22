@@ -48,6 +48,9 @@ BUSAN = range(3250000, 3410000)
 used = {k: 0 for k in BUDGET}
 USAGE_PATH = pathlib.Path("state") / "usage.json"
 MAX_DISCOVERY_PER_RUN = int(os.environ.get("MAX_DISCOVERY_PER_RUN", "300"))
+MAX_FINE_PER_RUN = int(os.environ.get("MAX_FINE_PER_RUN", "1000"))
+KAKAO_RETRY_DAYS = 60       # 카카오에서 못 찾은 가게를 다시 찾아보는 간격
+KAKAO_RETRY_PER_RUN = int(os.environ.get("KAKAO_RETRY_PER_RUN", "5000"))  # 한 번에 너무 많이 하면 블로그 분석 시간이 없어진다
 MODEL_OK: set = set()
 MODEL_STATE = {"fail": ""}
 HAS_MODEL_KEY = bool(os.environ.get("DATA_GO_MODEL_KEY", "").strip())
@@ -199,6 +202,87 @@ def discover_regions(regions: dict, key: str) -> None:
     note(f"  · 지역 {found}곳 확인")
 
 
+# 특별자치도 전환·구 개편으로 새로 받은 코드는 5,000 단위가 아니다(예: 4181000 꼴). 위 확인에서 통째로 빠졌던
+# 강원·전북·인천 일부·군위를 찾으려고 500 단위로 한 번 더 훑는다. 빠졌을 가능성이 큰 구간부터.
+FINE_FIRST = ((3480000, 3600000), (4170000, 4380000), (4630000, 4800000), (5130000, 5160000), (6470000, 6560000))
+
+
+def fine_candidates() -> list:
+    first = [c for a, b in FINE_FIRST for c in range(a, b, 500)]
+    seen = set(first)
+    rest = [c for c in range(3000000, 7000000, 1000) if c not in seen]
+    seen.update(rest)
+    rest += [c for c in range(3000000, 7000000, 500) if c not in seen]
+    return [c for c in first + rest if c % 5000]  # 5,000 단위는 discover_regions가 확인한다
+
+
+def fine_pending(regions: dict) -> bool:
+    last = regions.get("_meta", {}).get("fine_done", "")
+    return not last or (NOW - dt.datetime.strptime(last, "%Y%m%d").replace(tzinfo=KST)).days >= DISCOVERY_DAYS
+
+
+def discover_fine(regions: dict, key: str) -> int:
+    """촘촘한 지역 코드 확인을 이어서 진행. 반환: 이번에 새로 찾은 지역 수."""
+    if not fine_pending(regions):
+        return 0
+    meta = regions.setdefault("_meta", {})
+    todo = fine_candidates()
+    pos = int(meta.get("fine_pos", 0))
+    failed = [int(c) for c in meta.get("fine_fail", [])]
+    found = checked = streak = 0
+    while pos < len(todo) or failed:
+        if checked >= MAX_FINE_PER_RUN or used["general"] >= BUDGET["general"] - 1500 or time_left() < 1200:
+            break  # 남은 호출·시간은 정기 갱신 몫
+        retry = pos >= len(todo)
+        code = failed.pop(0) if retry else todo[pos]
+        checked += 1
+        try:
+            total, item = probe_total("general", sources.GENERAL, key,
+                                      {"cond[OPN_ATMY_GRP_CD::EQ]": str(code), "cond[SALS_STTS_CD::EQ]": "01"})
+            streak = 0
+        except HttpError as e:
+            streak += 1
+            if not retry:
+                failed.append(code)  # 마지막에 한 번 더 확인
+                pos += 1
+            if streak >= 5:
+                note(f"  · 지역 추가 확인을 잠시 멈춥니다: {e}")
+                break
+            continue
+        if not retry:
+            pos += 1
+        if total and item and str(code) not in regions:
+            regions[str(code)] = {"last": "00000000", "estimate": total,
+                                  "name": region_name(item.get("ROAD_NM_ADDR") or item.get("LOTNO_ADDR") or "")}
+            found += 1
+            note(f"  · 새 지역 {code} {regions[str(code)]['name']} ({total}곳)")
+    meta["fine_pos"], meta["fine_fail"] = pos, failed
+    if pos >= len(todo) and not failed:
+        meta.update({"fine_done": TODAY, "fine_pos": 0})
+    note(f"- 빠진 지역 찾기: {checked}개 코드 확인, 새 지역 {found}곳 (진행 {min(pos, len(todo))}/{len(todo)})")
+    return found
+
+
+def area_name(rows: list, fallback: str = "") -> str:
+    """파일에 든 가게 주소로 지역 이름을 정한다. 구가 여럿이면 시 이름만(창원시 진해구 → 창원시)."""
+    cnt: dict = {}
+    for r in rows:
+        n = region_name(r[6])
+        if n:
+            cnt[n] = cnt.get(n, 0) + 1
+    if not cnt:
+        return fallback
+    top = max(cnt, key=lambda k: (cnt[k], k))
+    if top.startswith("세종"):
+        return "세종특별자치시"
+    parts = top.split(" ")
+    if len(parts) == 3:  # '경상남도 창원시 진해구'
+        city = " ".join(parts[:2])
+        if cnt[top] < 0.9 * sum(v for k, v in cnt.items() if k == city or k.startswith(city + " ")):
+            return city
+    return top
+
+
 # ---------------------------------------------------------------- 레코드 변환
 
 def to_record(item: dict, source: str) -> list | None:
@@ -275,6 +359,12 @@ def mark_model(records: list, models: list) -> int:
 
 # ---------------------------------------------------------------- 카카오
 
+def kakao_retry(prev) -> bool:
+    """예전에 카카오에서 못 찾았고 시간이 지나 다시 찾아볼 때가 됐는가."""
+    return bool(prev) and not prev[0] and \
+        (NOW - dt.datetime.strptime(prev[1], "%Y%m%d").replace(tzinfo=KST)).days >= KAKAO_RETRY_DAYS
+
+
 def kakao_match(records: list, kakao_state: dict, key: str) -> int:
     matched = 0
     headers = {"Authorization": f"KakaoAK {key}"}
@@ -282,10 +372,8 @@ def kakao_match(records: list, kakao_state: dict, key: str) -> int:
         if used["kakao"] >= BUDGET["kakao"] or time_left() < 600:
             break
         prev = kakao_state.get(r["id"])
-        if prev:
-            kid, when = prev[0], prev[1]
-            if kid or (NOW - dt.datetime.strptime(when, "%Y%m%d").replace(tzinfo=KST)).days < 60:
-                continue
+        if prev and not kakao_retry(prev):
+            continue
         if r["lat"] is None:
             continue  # 공공데이터 좌표가 없는 곳은 카카오로 좌표를 채우지 않는다(카카오 정책상 좌표 저장 불가)
         params = {"query": r["name"], "size": "5",
@@ -517,8 +605,13 @@ def build_region(code: str, info: dict, keys: dict) -> bool:
     models = load_model_busan(code, keys["model"])
     mcount = mark_model(records, models)
 
-    kstate_path = STATE / "kakao" / f"{code}.json"
-    kstate = load(kstate_path, {})
+    path = REGION_DIR / f"{code}.json"
+    old = load(path, None)
+    old_names = {x[0]: x[1] for x in (old or {}).get("r", []) if len(x) > 1}
+    renamed = {r["id"] for r in records if r["id"] in old_names and name_changed(old_names[r["id"]], r["name"])}
+    kstate = load(STATE / "kakao" / f"{code}.json", {})
+    for i in renamed:
+        kstate.pop(i, None)  # 저장은 아래에서 결과를 실제로 반영할 때 한다
     kmatched = 0  # 새 카카오 매칭은 모든 지역 데이터를 먼저 만든 뒤 따로 진행한다.
 
     rows = []
@@ -529,18 +622,23 @@ def build_region(code: str, info: dict, keys: dict) -> bool:
         flags = 1 if r.get("model") else 0
         rows.append([r["id"], r["name"], r["kind"], r["cat"], int(round(r["lat"] * 1e6)), int(round(r["lng"] * 1e6)),
                      r["addr"], r["tel"], r["open"], flags, kid, r.get("food", ""), -1, "", "", ""])
-    apply_blog(rows, load(STATE / "blog" / f"{code}.json", {}))
+    bstate = load(STATE / "blog" / f"{code}.json", {})
+    for i in renamed:
+        bstate.pop(i, None)
+    apply_blog(rows, bstate)
     rows.sort(key=lambda x: x[0])
     info["geo"] = 2  # 새 좌표 변환으로 만든 파일
     if not rows:
         note(f"  · {code} 결과 0건 — 파일을 바꾸지 않음")
         return False
 
-    path = REGION_DIR / f"{code}.json"
-    old = load(path, None)
     if old and len(old.get("r", [])) > 200 and len(rows) < 0.6 * len(old["r"]):
         note(f"  · {code} 건수가 급감({len(old['r'])}→{len(rows)}) — 안전을 위해 이번 결과는 반영하지 않음")
         return False
+    if renamed:
+        forget(code, renamed)
+        note(f"  · {code} 상호가 바뀐 {len(renamed)}곳은 카카오·블로그를 새로 확인합니다")
+    info["name"] = area_name(rows, info.get("name", ""))
     lats = [x[4] for x in rows]
     lngs = [x[5] for x in rows]
     data = {"v": 1, "c": code, "n": info.get("name", ""), "u": TODAY,
@@ -591,14 +689,67 @@ def is_stale(info: dict) -> bool:
     return last == "00000000" or (NOW - dt.datetime.strptime(last, "%Y%m%d").replace(tzinfo=KST)).days >= REFRESH_DAYS
 
 
+def sync_kakao(rows: list, kstate: dict) -> bool:
+    """행의 카카오 ID를 기록과 맞춘다. 연결이 지워진 가게는 빈칸으로(옛 가게로 연결되지 않게)."""
+    changed = False
+    for r in rows:
+        kid = (kstate.get(r[0]) or [""])[0]
+        if r[10] != kid:
+            r[10] = kid
+            changed = True
+    return changed
+
+
+def name_changed(old: str, new: str) -> bool:
+    """같은 허가번호인데 다른 가게가 됐는가(띄어쓰기·지점 표기 차이는 같은 가게로 본다)."""
+    a, b = norm_name(old), norm_name(new)
+    return bool(a and b) and a not in b and b not in a and name_similarity(old, new) < 0.6
+
+
+def forget(code: str, ids: set) -> int:
+    """이 가게들의 카카오 연결·블로그 결과를 지운다(다음 매칭에서 새 이름으로 다시 찾는다)."""
+    n = 0
+    for kind in ("kakao", "blog"):
+        path = STATE / kind / f"{code}.json"
+        st = load(path, {})
+        hit = [i for i in ids if i in st]
+        for i in hit:
+            del st[i]
+        if hit:
+            save(path, st)
+        n = max(n, len(hit))
+    return n
+
+
+def apply_reset(regions: dict) -> int:
+    """state/reset_ids.json 에 적힌 가게(예전에 상호가 바뀌었는데 옛 연결이 남은 곳)를 한 번 정리하고 파일을 지운다."""
+    path = STATE / "reset_ids.json"
+    todo = load(path, {})
+    n = 0
+    for code, ids in todo.items():
+        if code not in regions:
+            continue
+        n += forget(code, set(ids))
+        rpath = REGION_DIR / f"{code}.json"
+        data = load(rpath, {})
+        if data.get("r"):
+            kstate = load(STATE / "kakao" / f"{code}.json", {})
+            changed = sync_kakao(data["r"], kstate)
+            changed |= apply_blog(data["r"], load(STATE / "blog" / f"{code}.json", {}))
+            if changed:
+                finalize_region(code, data, regions[code])
+    path.unlink(missing_ok=True)
+    return n
+
+
 def kakao_left(regions: dict) -> bool:
-    """카카오 매칭이 아직 안 된 식당이 남아 있는가(부산 우선 확인)."""
+    """카카오 매칭이 아직 안 됐거나 다시 찾아볼 식당이 남아 있는가(부산 우선 확인)."""
     for code in sorted([c for c in regions if not c.startswith("_")], key=lambda c: (0 if int(c) in BUSAN else 1, c)):
         path = REGION_DIR / f"{code}.json"
         if not path.exists():
             continue
         kstate = load(STATE / "kakao" / f"{code}.json", {})
-        if any(r[0] not in kstate for r in load(path, {}).get("r", [])):
+        if any(r[0] not in kstate or kakao_retry(kstate[r[0]]) for r in load(path, {}).get("r", [])):
             return True
     return False
 
@@ -619,10 +770,14 @@ def main() -> None:
     purged = purge_kakao_coords(regions)
     if purged:
         note(f"- 카카오 좌표 기록 {purged}건 삭제(카카오 정책: 좌표 저장 불가) — 해당 지역은 공공데이터 좌표로 다시 만듭니다.")
+    reset = apply_reset(regions)
+    if reset:
+        note(f"- 상호가 바뀐 가게 {reset}곳의 옛 카카오 연결을 지우고 새로 찾습니다.")
     done = 0
     kakao_new = 0
     blog_new = 0
     cursor_start = regions.get("_meta", {}).get("cursor", 0)
+    fine_start = regions.get("_meta", {}).get("fine_pos", 0)
 
     def checkpoint() -> None:
         save(STATE / "regions.json", regions)
@@ -660,6 +815,7 @@ def main() -> None:
         ok = run_regions(busan)
         if ok:
             discover_regions(regions, keys["general"])
+            discover_fine(regions, keys["general"])
             checkpoint()
             others = sorted([c for c in regions if not c.startswith("_") and int(c) not in BUSAN],
                             key=lambda c: (regions[c].get("last", "0"), c))
@@ -667,6 +823,7 @@ def main() -> None:
 
         # 남은 카카오 한도로 부산부터 매칭을 이어 간다.
         if keys["kakao"] and used["kakao"] < BUDGET["kakao"] and time_left() > 600:
+            retried = 0
             for code in sorted([c for c in regions if not c.startswith("_")], key=lambda c: (0 if int(c) in BUSAN else 1, c)):
                 path = REGION_DIR / f"{code}.json"
                 if not path.exists() or used["kakao"] >= BUDGET["kakao"] or time_left() < 420:
@@ -674,18 +831,17 @@ def main() -> None:
                 kpath = STATE / "kakao" / f"{code}.json"
                 kstate = load(kpath, {})
                 data = load(path, {})
-                pending = [r for r in data.get("r", []) if r[0] not in kstate]
+                new_ = [r for r in data.get("r", []) if r[0] not in kstate]
+                again = [r for r in data.get("r", []) if kakao_retry(kstate.get(r[0]))][:max(0, KAKAO_RETRY_PER_RUN - retried)]
+                retried += len(again)
+                pending = new_ + again
                 if not pending:
                     continue
                 recs = [{"id": r[0], "name": r[1], "lat": r[4] / 1e6, "lng": r[5] / 1e6, "addr": r[6]} for r in pending]
                 n = kakao_match(recs, kstate, keys["kakao"])
                 kakao_new += len(recs)
                 save(kpath, kstate)
-                if n:
-                    ids = {k: v[0] for k, v in kstate.items() if v and v[0]}
-                    for r in data["r"]:
-                        if r[0] in ids:
-                            r[10] = ids[r[0]]
+                if sync_kakao(data["r"], kstate):
                     save(path, data, compact_lines=True)
                     blob = path.read_bytes()
                     regions[code].update({"sha": hashlib.sha256(blob).hexdigest(), "size": len(blob)})
@@ -707,6 +863,10 @@ def main() -> None:
                 regions[code]["geo"] = 2
                 changed = True
             changed |= apply_blog(rows_, load(STATE / "blog" / f"{code}.json", {}))
+            name = area_name(rows_, regions[code].get("name", ""))
+            if name and (name != data.get("n") or name != regions[code].get("name")):
+                data["n"] = regions[code]["name"] = name
+                changed = True
             if changed or data.get("cols") != COLS:
                 finalize_region(code, data, regions[code])
         checkpoint()
@@ -744,10 +904,12 @@ def main() -> None:
              f"모범 {used['model']}/{BUDGET['model']}, 카카오 {used['kakao']}/{BUDGET['kakao']}, 블로그 {used['blog']}/{BUDGET['blog']}")
         checkpoint()
         # 남은 일이 있고 오늘 한도가 남았으면 다음 실행을 바로 이어 붙인다.
-        pending_regions = any(is_stale(regions[c]) for c in codes) or regions.get("_meta", {}).get("cursor", 0) != 0
+        pending_regions = any(is_stale(regions[c]) for c in codes) or regions.get("_meta", {}).get("cursor", 0) != 0 \
+            or fine_pending(regions)
         pending_kakao = keys["kakao"] and used["kakao"] < BUDGET["kakao"] - 100
         pending_blog = keys["kakao"] and used["blog"] < BUDGET["blog"] - 100
-        progressed = done > 0 or kakao_new > 0 or blog_new > 0 or regions.get("_meta", {}).get("cursor", 0) != cursor_start
+        progressed = done > 0 or kakao_new > 0 or blog_new > 0 or regions.get("_meta", {}).get("cursor", 0) != cursor_start \
+            or regions.get("_meta", {}).get("fine_pos", 0) != fine_start
         more = progressed and (pending_regions and used["general"] < BUDGET["general"] - 50) or (pending_kakao and kakao_left(regions)) \
             or (pending_blog and blog_new > 0 and blog_left(regions))
         pathlib.Path("reports").mkdir(exist_ok=True)

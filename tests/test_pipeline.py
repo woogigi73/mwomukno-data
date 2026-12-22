@@ -298,3 +298,103 @@ class KakaoPolicyTest(unittest.TestCase):
         src = pathlib.Path("pipeline/build.py").read_text(encoding="utf-8")
         for bad in ("pos_from_kakao", "kakao_refine", "apply_kakao_pos"):
             self.assertNotIn(bad, src)
+
+
+class V19Test(unittest.TestCase):
+    """v19: 빠진 지역 찾기, 상호 변경, 카카오 재확인, 지역 이름."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.saved = {k: getattr(build, k) for k in ("STATE", "OUT", "REGION_DIR", "MAX_FINE_PER_RUN")}
+        self.used = dict(build.used)
+        root = pathlib.Path(self.tmp.name)
+        build.STATE, build.OUT = root / "state", root / "v1"
+        build.REGION_DIR = build.OUT / "r"
+        for k in build.used:
+            build.used[k] = 0
+
+    def tearDown(self):
+        for k, v in self.saved.items():
+            setattr(build, k, v)
+        build.used.update(self.used)
+        self.tmp.cleanup()
+
+    def test_fine_codes(self):
+        c = build.fine_candidates()
+        self.assertEqual(len(c), len(set(c)))
+        for code in (3510500, 4181000, 4641000, 5141000):
+            self.assertIn(code, c[:2000])
+        self.assertFalse([x for x in c if x % 5000 == 0])
+
+    def test_fine_discovery_resumes_and_retries(self):
+        build.MAX_FINE_PER_RUN = 400
+        first = build.fine_candidates()[0]
+        bad = {first}
+        regions = {"3330000": {"last": "20261222"}}
+
+        def fake_get(url, params=None, **kw):
+            code = int(params["cond[OPN_ATMY_GRP_CD::EQ]"])
+            if code in bad:
+                bad.discard(code)
+                raise safehttp.HttpError(500, "잠깐 오류")
+            if code in (first, 4181000):
+                return page([{"ROAD_NM_ADDR": "강원특별자치도 춘천시 중앙로 1"}], 10)
+            return page([], 0)
+
+        with mock.patch.object(build, "get_json", side_effect=fake_get):
+            for _ in range(30):
+                build.used["general"] = 0
+                build.discover_fine(regions, "k")
+                if not build.fine_pending(regions):
+                    break
+        self.assertFalse(build.fine_pending(regions))
+        self.assertEqual(regions["4181000"]["name"], "강원특별자치도 춘천시")
+        self.assertEqual(regions["4181000"]["last"], "00000000")
+        self.assertIn(str(first), regions)  # 한 번 실패한 코드도 마지막에 다시 확인
+
+    def test_area_name(self):
+        rows = lambda *a: [["", "", "", "", 0, 0, x] for x in a]
+        self.assertEqual(build.area_name(rows(*["경상남도 창원시 진해구 a"] * 3, *["경상남도 창원시 성산구 b"] * 3)), "경상남도 창원시")
+        self.assertEqual(build.area_name(rows(*["부산광역시 해운대구 a"] * 3, "부산광역시 수영구 b")), "부산광역시 해운대구")
+        self.assertEqual(build.area_name(rows("세종특별자치시 한누리대로 1")), "세종특별자치시")
+        self.assertEqual(build.area_name([], "그대로"), "그대로")
+
+    def test_name_changed(self):
+        self.assertTrue(build.name_changed("시마스시", "스시츠카무"))
+        self.assertFalse(build.name_changed("골목갈비 개금점", "골목갈비"))
+        self.assertFalse(build.name_changed("수반점", "수 반점"))
+
+    def test_kakao_retry(self):
+        self.assertTrue(build.kakao_retry(["", "20260101"]))
+        self.assertFalse(build.kakao_retry(["", build.TODAY]))
+        self.assertFalse(build.kakao_retry(["123", "20260101"]))
+        self.assertFalse(build.kakao_retry(None))
+
+    def test_renamed_shop_loses_old_link(self):
+        items = [fake_item(i, f"국밥집{i}", "한식") for i in range(3)]
+
+        def fake_get(url, params=None, headers=None, **kw):
+            return page(items, len(items)) if "general" in url else page([], 0)
+
+        keys = {"general": "k", "rest": "k", "model": "", "kakao": ""}
+        with mock.patch.object(build, "get_json", side_effect=fake_get):
+            self.assertTrue(build.build_region("3330000", {}, keys))
+            ids = ["g3330000-101-%05d" % i for i in range(3)]
+            build.save(build.STATE / "kakao" / "3330000.json", {i: ["77" + i[-1], build.TODAY] for i in ids})
+            items[1]["BPLC_NM"] = "앗뜨거고등어"
+            self.assertTrue(build.build_region("3330000", {}, keys))
+        got = {r[0]: r[10] for r in json.loads((build.REGION_DIR / "3330000.json").read_text(encoding="utf-8"))["r"]}
+        self.assertEqual(got, {ids[0]: "770", ids[1]: "", ids[2]: "772"})
+        self.assertNotIn(ids[1], json.loads((build.STATE / "kakao" / "3330000.json").read_text(encoding="utf-8")))
+
+    def test_reset_file_used_once(self):
+        row = lambda i, k: [i, "가게" + i, "b", "한식", 35100000, 129100000, "부산광역시 해운대구 1", "", 0, 0, k, "", 3, "", "", ""]
+        build.save(build.REGION_DIR / "3330000.json", {"v": 1, "c": "3330000", "n": "x", "u": build.TODAY, "cols": build.COLS,
+                                                       "r": [row("a", "1"), row("b", "2")]}, compact_lines=True)
+        build.save(build.STATE / "kakao" / "3330000.json", {"a": ["1", build.TODAY], "b": ["2", build.TODAY]})
+        build.save(build.STATE / "reset_ids.json", {"3330000": ["a", "없는곳"], "9999999": ["z"]})
+        self.assertEqual(build.apply_reset({"3330000": {}}), 1)
+        rows = json.loads((build.REGION_DIR / "3330000.json").read_text(encoding="utf-8"))["r"]
+        self.assertEqual([r[10] for r in rows], ["", "2"])
+        self.assertFalse((build.STATE / "reset_ids.json").exists())
+        self.assertEqual(build.apply_reset({"3330000": {}}), 0)

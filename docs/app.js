@@ -27,6 +27,7 @@
   const store = {
     get(k, d) { try { const v = localStorage.getItem('mm.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('mm.' + k, JSON.stringify(v)); } catch (e) { /* 저장 불가 */ } },
+    del(k) { try { localStorage.removeItem('mm.' + k); } catch (e) { /* 저장 불가 */ } },
   };
   let visits = store.get('visits', []);         // [[id, name, time]]
   let fav = new Set(store.get('fav', []));
@@ -35,9 +36,9 @@
   const saveSettings = () => store.set('settings', settings);
 
   // ------------------------------------------------------------ 상태
-  const hour = new Date().getHours();
+  const natMeal = () => { const h = new Date().getHours(); return h >= 4 && h < 15 ? 'lunch' : 'dinner'; }; // 새벽 0~4시는 점심이 아니라 '저녁(심야)'
   const S = {
-    meal: hour < 15 ? 'lunch' : 'dinner',
+    meal: natMeal(),
     round: 1,
     kinds: new Set(),
     cats: new Set(),
@@ -66,7 +67,9 @@
     return 2 * r * Math.asin(Math.min(1, Math.sqrt(h)));
   }
   const walkMin = (routeM) => Math.max(1, Math.round(routeM / SPEED * SIGNAL));
-  const todayYmd = (() => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); })();
+  let todayYmd = 0;
+  const setToday = () => { const d = new Date(); todayYmd = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+  setToday();
   function ymdToTime(ymd) { return new Date(Math.floor(ymd / 10000), Math.floor(ymd / 100) % 100 - 1, ymd % 100).getTime(); }
   const isNew = (r) => r.open > 19000101 && r.open <= todayYmd && (Date.now() - ymdToTime(r.open)) / DAY <= NEW_DAYS;
 
@@ -291,7 +294,7 @@
       const w = routeMeters(r, m), min = w / SPEED * SIGNAL;
       if (min > S.minutes + 0.49) continue;
       const c = { r, m, w, min, sc: score(r) + (fm === 2 ? 0 : -15), fm };
-      if (ex.has(r.id)) { excluded.push(c); continue; }
+      if (ex.has(r.id) || (r.alt && r.alt.some((x) => ex.has(x)))) { excluded.push(c); continue; }
       const key = r.name + '@' + Math.round(r.lat * 5000) + ',' + Math.round(r.lng * 5000);
       if (seen.has(key)) continue;
       seen.add(key);
@@ -479,6 +482,20 @@
     if (!(stars >= 1 && stars <= 5)) return null;
     return { stars, t: g(m[2]), s: g(m[3]), p: g(m[4]), m: g(m[5]), wait: +m[6], rev: +m[7], n: +m[8] };
   }
+  // '경상남도 창원시 마산합포구 …' → 시·군·구까지. 한 파일에 구가 여럿 들어 있어도 가게마다 제 지역이 나온다.
+  function areaOf(addr) {
+    const t = String(addr || '').split(' '), out = [t[0]];
+    if (!/[시도]$/.test(t[0])) return '';
+    if (t[1] && /[시군구읍면]$/.test(t[1])) { out.push(t[1]); if (/시$/.test(t[1]) && t[2] && /구$/.test(t[2])) out.push(t[2]); }
+    return out.join(' ');
+  }
+  // 허가는 '음식점'이지만 메뉴가 술뿐이면 술집, 술이 둘 이상이고 음식도 있으면 밥+술로 본다(점심에 칵테일바가 나오지 않게).
+  const BOOZE = /^(위스키|칵테일|와인|하이볼|사케|생맥주|수제맥주|맥주|막걸리)$/;
+  function realKind(kind, menu) {
+    if (kind !== 'b' && kind !== 'bs') return kind;
+    const n = menu.filter((m) => BOOZE.test(m)).length;
+    return n < 2 ? kind : n === menu.length ? 's' : 'bs';
+  }
   function parseRegion(data, region) {
     const out = [];
     for (const f of data.r || []) {
@@ -489,12 +506,13 @@
       if (!(lat > 32 && lat < 39.5 && lng > 124 && lng < 132.5)) continue;
       const name = clip(f[1], 60).replace(/^(주식회사|유한회사|농업회사법인|\(주\)|㈜)\s*/, '').replace(/\s*(주식회사|\(주\)|㈜)$/, '').slice(0, 40);
       if (!name) continue;
+      const menu = clip(f[13], 40).split('·').map((x) => x.trim()).filter(Boolean).slice(0, 3);
       out.push({
-        id: clip(f[0], 60), name, kind, cat: clip(f[3], 12) || '음식점', lat, lng, addr: clip(f[6], 90),
+        id: clip(f[0], 60), name, rc: region.code, kind: realKind(kind, menu), cat: clip(f[3], 12) || '음식점', lat, lng, addr: clip(f[6], 90),
         tel: clip(f[7], 14).replace(/[^\d-]/g, ''), open: Number(f[8]) || 0, model: (Number(f[9]) & 1) === 1,
-        kakao: clip(f[10], 20).replace(/\D/g, ''), food: clip(f[11], 20), region: region.name,
+        kakao: clip(f[10], 20).replace(/\D/g, ''), food: clip(f[11], 20), region: areaOf(clip(f[6], 90)) || region.name,
         blog: Number.isInteger(f[12]) && f[12] >= 0 && f[12] <= 5 ? f[12] : -1,
-        menu: clip(f[13], 40).split('·').map((x) => x.trim()).filter(Boolean).slice(0, 3),
+        menu,
         hours: parseHours(f[14]),
         ev: parseEval(f[15]),
       });
@@ -515,6 +533,25 @@
     const list = parseRegion(JSON.parse(new TextDecoder().decode(buf)), region);
     S.loaded.set(region.code, list);
     return list;
+  }
+  // 같은 카카오 장소로 연결된 비슷한 이름은 같은 가게(허가가 두 번 난 곳) → 하나만 보여 준다.
+  // 내 기록이 있는 쪽을, 없으면 가장 최근에 허가받은 쪽을 남기고, 나머지 번호는 alt에 적어 '이번 주 간 곳 빼기'에 함께 쓴다.
+  function mergeTwins(list) {
+    const by = new Map();
+    for (const r of list) if (r.kakao) { if (by.has(r.kakao)) by.get(r.kakao).push(r); else by.set(r.kakao, [r]); }
+    const known = new Set([...fav, ...Object.keys(ratings), ...Object.keys(hidden), ...visits.map((v) => v[0])]);
+    const drop = new Set();
+    for (const g of by.values()) {
+      if (g.length < 2) continue;
+      g.sort((a, b) => known.has(b.id) - known.has(a.id) || b.open - a.open);
+      const k = g[0], a = normQ(k.name);
+      k.alt = [];
+      for (const x of g.slice(1)) {
+        const b = normQ(x.name);
+        if (a.includes(b) || b.includes(a) || a.slice(0, 2) === b.slice(0, 2)) { drop.add(x); k.alt.push(x.id); }
+      }
+    }
+    return drop.size ? list.filter((r) => !drop.has(r)) : list;
   }
   let loadToken = 0;
   async function loadAround() {
@@ -542,7 +579,7 @@
     }
     const ids = new Set(), all = [];
     for (const r of near) for (const x of S.loaded.get(r.code) || []) if (!ids.has(x.id)) { ids.add(x.id); all.push(x); }
-    S.all = all;
+    S.all = mergeTwins(all);
     // 지역 이름: 중심에서 가장 가까운 식당이 속한 시·군·구
     let best = null, bd = Infinity;
     for (const x of all) {
@@ -550,8 +587,8 @@
       const d = dist(S.center, x.lat, x.lng);
       if (d < bd) { bd = d; best = x; }
     }
-    S.area = best ? best.region : near[0].name;
-    setState(ok ? 'ready' : 'offline');
+    S.area = best ? best.region : '';
+    setState(!ok ? 'offline' : best ? 'ready' : 'nodata');
   }
 
   // ------------------------------------------------------------ 위치
@@ -566,13 +603,49 @@
         toast('위치 권한이 없어요. 지역을 골라 주세요.');
         if (ask) openRegions();
       } else toast('위치를 찾지 못했어요. 지역을 골라 주세요.');
+      S.mine = false; S.old = !!store.get('center', null);
       loadAround();
     }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 }); // 걷는 거리 계산이라 정확한 위치(GPS)를 쓴다
+  }
+  // 앱을 켜 둔 채 한참 뒤에 다시 보면: 시간대(점심·저녁)와 내 위치를 지금 것으로 맞춘다.
+  let awayAt = 0;
+  function onBack() {
+    const away = awayAt ? Date.now() - awayAt : 0; awayAt = 0;
+    if (away < 10 * 60e3 || !settings.onboarded) return;
+    setToday();
+    if (anyLayer()) { render(); return; } // 게임·창을 보던 중이면 그대로 둔다
+    const ended = S.journey.length && away > 5 * 3600e3; // 지난 모임은 끝난 것으로
+    if (ended) { S.journey = []; S.round = 1; }
+    if (ended || (!S.journey.length && S.meal !== natMeal())) {
+      S.meal = natMeal(); S.kinds = new Set(defaultKinds(S.round, S.meal === 'dinner')); S.autoKind = '';
+      if (S.cats.has('카페')) S.cats.delete('카페');
+    }
+    if (away > 12 * 3600e3) S.regions = []; // 식당 목록도 다음에 새로 받기
+    render();
+    if (S.journey.length || !S.myLoc || !(S.mine || ended)) return; // 고른 지역·2차 장소를 보던 중이면 위치는 그대로
+    navigator.geolocation.getCurrentPosition((p) => {
+      const now = { lat: p.coords.latitude, lng: p.coords.longitude };
+      if (S.journey.length || anyLayer() || dist(now, S.center.lat, S.center.lng) < 150) return;
+      S.myLoc = now; moveCenter(now, false); toast('지금 위치로 다시 찾았어요');
+    }, () => { S.mine = false; S.old = true; render(); showOldBanner(); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) awayAt = Date.now(); else onBack(); });
+  // 위치 권한을 매번 묻는 폰(아이폰 등): 지난번 위치라는 걸 알리고, 한 번 눌러 지금 위치로
+  function dropOldBanner() { const b = document.querySelector('.banner.old'); if (b) b.remove(); }
+  function showOldBanner() {
+    const root = $('#bannerRoot');
+    if (root.childElementCount || !S.old) return;
+    const bn = document.createElement('div'); bn.className = 'banner old'; bn.setAttribute('role', 'status');
+    bn.append(textEl('b', '지난번에 본 위치예요'),
+      row(btn('📍 지금 위치로 찾기', 'primary', () => { bn.remove(); locate(true); }), btn('여기 그대로', '', () => bn.remove())));
+    root.append(bn);
   }
   function moveCenter(c, announce) {
     resetView();
     S.center = { lat: c.lat, lng: c.lng };
     S.mine = !!S.myLoc && dist(S.myLoc, c.lat, c.lng) < 30;
+    S.old = false;
+    dropOldBanner();
     store.set('center', S.center);
     if (announce) toast('이 지점을 중심으로 다시 찾았어요');
     loadAround();
@@ -602,7 +675,7 @@
     const msg = {
       locating: '내 위치를 찾는 중…',
       loading: '주변 식당을 불러오는 중…',
-      nodata: '이 지역은 식당 정보를 준비 중이에요.\n위쪽 지역 이름을 눌러 다른 곳을 골라 보세요.',
+      nodata: '이 근처에는 식당 정보가 없어요.\n위쪽 지역 이름을 눌러 다른 곳을 골라 보세요.',
       offline: '인터넷 연결을 확인해 주세요.',
     }[s];
     box.textContent = '';
@@ -1324,7 +1397,7 @@
     S.zeroKey = zk;
     paintFood();
     startPop();
-    $('#areaBtn').textContent = (S.mine ? '내 위치 · ' : '') + (S.area || '지역 선택');
+    $('#areaBtn').textContent = (S.mine ? '내 위치 · ' : S.old ? '지난 위치 · ' : '') + (S.area || '지역 선택');
     $('#locBtn').classList.toggle('mine', S.mine);
     const j = $('#journey'); j.textContent = '';
     S.journey.forEach((r, i) => {
@@ -1565,6 +1638,7 @@
   function shareUrl(r, round) {
     const u = new URL(location.href.split('?')[0].split('#')[0]);
     u.searchParams.set('eat', r.id); u.searchParams.set('n', String(round));
+    if (r.rc) u.searchParams.set('c', r.rc); // 허가번호 앞자리와 지역 파일 번호가 다른 곳(창원·수원 등)도 열리게
     return u.toString();
   }
   async function share(r, round, mins) {
@@ -2163,7 +2237,6 @@
     );
     if (hasMenu(r)) result.append(menuEl(r, true));
     result.append(textEl('p', comment(r), 'comment'),
-      row(btn('다시 하기', '', () => startGame(curGame)), btn('여기로 결정', 'primary', () => decide(r))),
       row(link('카카오맵', kakaoPlace(r), 'sm'), btn('🚶 길찾기', 'sm', () => openWalk(r)), btn('공유', 'sm', () => share(r, S.round, mins))),
       row(btn('이번엔 빼기 (30일)', 'sm', () => { hide(r, 30); startGame(curGame); })),
       textEl('p', '영업시간·메뉴는 카카오맵에서 확인해 주세요.', 'fine'));
@@ -2171,6 +2244,9 @@
       const d = link('☕ 만든 사람에게 커피 한 잔', CONFIG.donate, 'sm donate');
       result.append(d);
     }
+    const main = row(btn('다시 하기', '', () => startGame(curGame)), btn('여기로 결정', 'primary', () => decide(r)));
+    main.classList.add('decide'); // 작은 폰에서도 화면 아래에 붙어 항상 보인다
+    result.append(main);
     // 축하 연출: 도장, 양쪽 폭죽, 팡파르, 글자 튀어나오기
     FX.popText(title);
     FX.stamp('당첨!');
@@ -2354,10 +2430,13 @@
       b.append(btn('🍽 내 기록·별점 보기', '', openHistory));
       const hc = Object.keys(hidden).filter(isHidden).length;
       if (hc) b.append(btn('숨긴 식당 ' + hc + '곳 모두 다시 보기', '', () => { hidden = {}; store.set('hidden', hidden); toast('모두 다시 보이게 했어요'); render(); closeSheet(); }));
+      b.append(btn('💾 기록 옮기기·백업', '', openBackup));
       let confirmClear = false;
-      const clearBtn = btn('방문 기록·단골·별점 지우기', '', () => {
-        if (!confirmClear) { confirmClear = true; clearBtn.textContent = '한 번 더 누르면 지워져요'; return; }
-        visits = []; fav = new Set(); ratings = {}; store.set('visits', visits); store.set('fav', []); store.set('ratings', {}); toast('기록을 지웠어요'); render(); closeSheet();
+      const clearBtn = btn('내 기록 모두 지우기', '', () => {
+        if (!confirmClear) { confirmClear = true; clearBtn.textContent = '한 번 더 누르면 방문·별점·단골·숨긴 곳·지난 위치가 지워져요'; return; }
+        visits = []; fav = new Set(); ratings = {}; hidden = {}; closedSeen = {};
+        for (const k of ['visits', 'fav', 'ratings', 'hidden', 'closedSeen', 'asked', 'center']) store.del(k);
+        toast('기록을 모두 지웠어요'); render(); closeSheet();
       });
       b.append(clearBtn);
       b.append(btn('식당 데이터 새로 받기', '', async () => {
@@ -2367,7 +2446,7 @@
       b.append(note('홈 화면에 추가하면 앱처럼 쓸 수 있어요.\n· 아이폰(사파리): 공유 버튼 → "홈 화면에 추가"\n· 안드로이드(크롬): 메뉴(⋮) → "홈 화면에 추가" 또는 "앱 설치"'));
       b.lastChild.style.whiteSpace = 'pre-line';
       b.append(note('식당 정보: 행정안전부 지방행정 인허가 공공데이터(일반·휴게·모범음식점)를 매일 자동 갱신 · 마지막 갱신 ' + (S.generated || '-') +
-        '. 실제 영업 여부와 다를 수 있어요. 위치와 기록은 이 폰의 브라우저에만 저장돼요. 지도 그림·걷는 길: © OpenStreetMap 기여자, 길찾기 FOSSGIS. 블로그 후기 양: 다음 검색(카카오).'));
+        '. 실제 영업 여부와 다를 수 있어요. 기록은 이 브라우저에만 저장돼요. 위치는 걷는 시간을 계산할 때만 공개 길찾기 서버로 보내요(위의 "실제 걷는 길로 시간 계산"을 끄면 안 보내요). 지도 그림·걷는 길: © OpenStreetMap 기여자, 길찾기 FOSSGIS. 블로그 후기 양: 다음 검색(카카오).'));
       const pv = link('개인정보처리방침', 'privacy.html'); b.append(pv);
     });
   }
@@ -2425,7 +2504,7 @@
   }
   function recordForm(r) {
     openSheet('먹은 곳 기록', (b) => {
-      let meal = new Date().getHours() < 15 ? 'lunch' : 'dinner', day = 0, stars = myStars(r.id);
+      let meal = natMeal(), day = 0, stars = myStars(r.id);
       b.append(textEl('h3', r.name, 'detail'), textEl('div', r.cat + ' · ' + r.region, 'meta'));
       const seg = (opts, cur, set) => {
         const d = document.createElement('div'); d.className = 'seg';
@@ -2449,6 +2528,67 @@
         FX.burst(innerWidth / 2, innerHeight * 0.6, 24); sfx.pop();
         toast('「' + r.name + '」 기록했어요' + (stars >= 4 ? ' · 다음 주에 우선 추천할게요' : stars && stars <= 2 ? ' · 한 달간 후보에서 뺄게요' : ''));
       }));
+    });
+  }
+  // 기록 옮기기·백업: 기록은 주소(github.io / eat.busansarang.com)와 폰마다 따로 저장되므로, 파일이나 글자로 옮길 수 있게 한다.
+  function backupText() {
+    return JSON.stringify({ app: 'mwomukno', v: 1, at: new Date().toISOString().slice(0, 10), visits, fav: [...fav], ratings, hidden, closedSeen });
+  }
+  // 가져온 내용은 형식을 하나하나 확인한 것만, 지금 기록에 '더한다'(지우지 않는다)
+  function importBackup(text) {
+    if (text.length > 2e6) throw new Error('파일이 너무 커요');
+    let d; try { d = JSON.parse(text.trim()); } catch (e) { throw new Error('「뭐 먹노?」 기록이 아니에요'); }
+    if (!d || d.app !== 'mwomukno' || d.v !== 1) throw new Error('「뭐 먹노?」 기록이 아니에요');
+    const okId = (x) => typeof x === 'string' && /^[gr][\w-]{5,45}$/.test(x);
+    const okT = (t) => Number.isFinite(t) && t > 1.7e12 && t < Date.now() + DAY;
+    const obj = (x) => Object.entries(x && typeof x === 'object' && !Array.isArray(x) ? x : {}).filter(([k, v]) => okId(k) && Array.isArray(v)).slice(0, 5000);
+    const list = (x) => (Array.isArray(x) ? x : []).slice(0, 2000);
+    let n = 0;
+    const has = new Set(visits.map((v) => v[0] + '@' + v[2]));
+    for (const v of list(d.visits)) {
+      if (!Array.isArray(v) || !okId(v[0]) || !okT(v[2]) || Date.now() - v[2] >= 90 * DAY || has.has(v[0] + '@' + v[2])) continue;
+      has.add(v[0] + '@' + v[2]); n++;
+      visits.push([v[0], clip(v[1], 40), v[2]].concat(['lunch', 'dinner'].includes(v[3]) ? [v[3]] : []));
+    }
+    visits = visits.sort((a, b) => a[2] - b[2]).slice(-400);
+    for (const id of list(d.fav)) if (okId(id) && !fav.has(id)) { fav.add(id); n++; }
+    for (const [id, x] of obj(d.ratings)) {
+      if (![1, 2, 3, 4, 5].includes(x[0]) || !okT(x[1]) || (ratings[id] && ratings[id][1] >= x[1])) continue;
+      ratings[id] = [x[0], x[1], clip(x[2], 40)]; n++;
+    }
+    for (const [id, x] of obj(d.hidden)) if (Number.isFinite(x[0]) && x[0] >= 0 && !hidden[id]) { hidden[id] = [x[0], clip(x[1], 40)]; n++; }
+    for (const [id, x] of obj(d.closedSeen)) {
+      const l = x.filter((y) => Array.isArray(y) && y[0] >= 0 && y[0] <= 6 && y[1] >= 0 && y[1] < 1440 && okT(y[2])).map((y) => [y[0] | 0, y[1] | 0, y[2]]).slice(-6);
+      if (l.length && !closedSeen[id]) { closedSeen[id] = l; n++; }
+    }
+    store.set('visits', visits); store.set('fav', [...fav]); store.set('ratings', ratings); store.set('hidden', hidden); store.set('closedSeen', closedSeen);
+    return n;
+  }
+  function openBackup() {
+    openSheet('기록 옮기기·백업', (b) => {
+      const ta = document.createElement('textarea'); ta.className = 'search'; ta.rows = 3; ta.placeholder = '복사한 글자를 여기에 붙여 넣으세요'; ta.setAttribute('aria-label', '복사한 기록 붙여 넣기');
+      b.append(note('방문 기록·별점·단골·숨긴 곳은 이 폰, 이 주소에만 저장돼요. 다른 폰이나 다른 주소로 옮길 때 쓰세요.'));
+      b.append(textEl('div', '내보내기', 'eyebrow'));
+      b.append(row(btn('파일로 저장', 'primary', async () => {
+        const name = 'mwomukno-' + new Date().toISOString().slice(0, 10) + '.json';
+        const file = new File([backupText()], name, { type: 'application/json' });
+        try { if (isMobile && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; } }
+        catch (e) { if (e && e.name === 'AbortError') return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast('파일로 저장했어요');
+      }), btn('글자로 복사', '', async () => {
+        try { await navigator.clipboard.writeText(backupText()); toast('복사했어요. 옮길 곳에서 붙여 넣으세요'); }
+        catch (e) { ta.value = backupText(); ta.select(); toast('아래 칸의 글자를 길게 눌러 복사하세요'); }
+      })));
+      b.append(textEl('div', '가져오기 (지금 기록에 더해져요)', 'eyebrow'));
+      const done = (text) => {
+        try { const n = importBackup(text); render(); closeSheet(); toast(n ? '기록 ' + n + '건을 가져왔어요' : '새로 더할 기록이 없어요'); }
+        catch (e) { toast(e.message); }
+      };
+      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json,text/plain'; inp.hidden = true;
+      inp.onchange = async () => { const f = inp.files && inp.files[0]; if (!f) return; if (f.size > 2e6) { toast('파일이 너무 커요'); return; } const t = await f.text(); inp.value = ''; done(t); };
+      b.append(inp, row(btn('파일에서 가져오기', '', () => inp.click())), ta,
+        row(btn('붙여 넣은 글자로 가져오기', '', () => { if (ta.value.trim()) done(ta.value); else toast('먼저 글자를 붙여 넣으세요'); })));
     });
   }
   function openHistory() {
@@ -2492,14 +2632,16 @@
   async function handleSharedLink() {
     const q = new URLSearchParams(location.search);
     const id = q.get('eat'), n = Math.min(3, Math.max(1, parseInt(q.get('n') || '1', 10) || 1));
-    if (!id || !/^[gr]\d{7}-[\w-]{1,40}$/.test(id)) return;
+    if (!id) return;
     try { history.replaceState(null, '', location.pathname); } catch (e) { /* 무시 */ }
+    const miss = () => toast('공유된 식당을 찾지 못했어요 · 이름으로 검색해 보세요');
+    if (!/^[gr][\w-]{5,45}$/.test(id)) { miss(); return; }
     try {
       if (!S.regions.length) await loadManifest(false);
-      const region = S.regions.find((r) => r.code === id.slice(1, 8));
-      if (!region) return;
-      const r = (await loadRegion(region)).find((x) => x.id === id);
-      if (!r) return;
+      const rc = /^\d{7}$/.test(q.get('c') || '') ? q.get('c') : id.slice(1, 8);
+      const region = S.regions.find((r) => r.code === rc);
+      const r = region && (await loadRegion(region)).find((x) => x.id === id);
+      if (!r) { miss(); return; }
       const root = $('#bannerRoot'); root.textContent = '';
       const bn = document.createElement('div'); bn.className = 'banner'; bn.setAttribute('role', 'status');
       bn.append(textEl('div', '친구가 고른 ' + n + '차', 'eyebrow'), textEl('b', r.name + ' · ' + r.cat));
@@ -2513,7 +2655,7 @@
         btn('닫기', '', () => { root.textContent = ''; }),
       ));
       root.append(bn);
-    } catch (e) { /* 공유 정보가 없으면 그냥 시작 */ }
+    } catch (e) { miss(); }
   }
 
   // ------------------------------------------------------------ 효과
@@ -2560,11 +2702,13 @@
     window.addEventListener('devicemotion', onMotionHome);
   }
 
+  function startOld() { S.old = true; loadAround(); handled.then(showOldBanner); }
   render();
-  handleSharedLink().then(() => setTimeout(askReview, 1200));
+  const handled = handleSharedLink();
+  handled.then(() => setTimeout(askReview, 1200));
   if (!settings.onboarded) {
     $('#onb').hidden = false;
   } else if (navigator.permissions && navigator.permissions.query) {
-    navigator.permissions.query({ name: 'geolocation' }).then((p) => { if (p.state === 'granted') locate(false); else loadAround(); }).catch(() => loadAround());
-  } else loadAround();
+    navigator.permissions.query({ name: 'geolocation' }).then((p) => { if (p.state === 'granted') locate(false); else startOld(); }).catch(startOld);
+  } else startOld();
 })();
