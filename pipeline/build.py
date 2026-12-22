@@ -49,6 +49,7 @@ used = {k: 0 for k in BUDGET}
 USAGE_PATH = pathlib.Path("state") / "usage.json"
 MAX_DISCOVERY_PER_RUN = int(os.environ.get("MAX_DISCOVERY_PER_RUN", "300"))
 MAX_FINE_PER_RUN = int(os.environ.get("MAX_FINE_PER_RUN", "1000"))
+MAX_FINE_SECONDS = 900      # 한 번 실행에서 빠진 지역 찾기에 쓰는 시간(나머지는 카카오·블로그 몫)
 KAKAO_RETRY_DAYS = 60       # 카카오에서 못 찾은 가게를 다시 찾아보는 간격
 KAKAO_RETRY_PER_RUN = int(os.environ.get("KAKAO_RETRY_PER_RUN", "5000"))  # 한 번에 너무 많이 하면 블로그 분석 시간이 없어진다
 MODEL_OK: set = set()
@@ -204,16 +205,16 @@ def discover_regions(regions: dict, key: str) -> None:
 
 # 특별자치도 전환·구 개편으로 새로 받은 코드는 5,000 단위가 아니다(예: 4181000 꼴). 위 확인에서 통째로 빠졌던
 # 강원·전북·인천 일부·군위를 찾으려고 500 단위로 한 번 더 훑는다. 빠졌을 가능성이 큰 구간부터.
-FINE_FIRST = ((3480000, 3600000), (4170000, 4380000), (4630000, 4800000), (5130000, 5160000), (6470000, 6560000))
+# 순서: 강원 → 전북 → 군위·인천 → 전국. 찾은 코드가 대부분 1,000 단위라 1,000 단위를 먼저 본다.
+FINE_FIRST = ((4170000, 4380000), (4630000, 4800000), (5130000, 5160000), (3480000, 3600000), (6470000, 6560000))
+FINE_VERSION = 2  # 확인 순서를 바꾸면 올린다(처음부터 다시)
 
 
 def fine_candidates() -> list:
-    first = [c for a, b in FINE_FIRST for c in range(a, b, 500)]
-    seen = set(first)
-    rest = [c for c in range(3000000, 7000000, 1000) if c not in seen]
-    seen.update(rest)
-    rest += [c for c in range(3000000, 7000000, 500) if c not in seen]
-    return [c for c in first + rest if c % 5000]  # 5,000 단위는 discover_regions가 확인한다
+    order = [c for a, b in FINE_FIRST for c in range(a, b, 1000)]
+    order += [c for a, b in FINE_FIRST for c in range(a, b, 500)]
+    order += list(range(3000000, 7000000, 1000)) + list(range(3000000, 7000000, 500))
+    return [c for c in dict.fromkeys(order) if c % 5000]  # 5,000 단위는 discover_regions가 확인한다
 
 
 def fine_pending(regions: dict) -> bool:
@@ -222,40 +223,54 @@ def fine_pending(regions: dict) -> bool:
 
 
 def discover_fine(regions: dict, key: str) -> int:
-    """촘촘한 지역 코드 확인을 이어서 진행. 반환: 이번에 새로 찾은 지역 수."""
+    """촘촘한 지역 코드 확인을 이어서 진행(5개씩 동시에). 반환: 이번에 새로 찾은 지역 수."""
+    from concurrent.futures import ThreadPoolExecutor
     if not fine_pending(regions):
         return 0
     meta = regions.setdefault("_meta", {})
+    if meta.get("fine_v") != FINE_VERSION:
+        meta.update({"fine_v": FINE_VERSION, "fine_pos": 0, "fine_fail": []})
     todo = fine_candidates()
     pos = int(meta.get("fine_pos", 0))
     failed = [int(c) for c in meta.get("fine_fail", [])]
-    found = checked = streak = 0
-    while pos < len(todo) or failed:
-        if checked >= MAX_FINE_PER_RUN or used["general"] >= BUDGET["general"] - 1500 or time_left() < 1200:
-            break  # 남은 호출·시간은 정기 갱신 몫
-        retry = pos >= len(todo)
-        code = failed.pop(0) if retry else todo[pos]
-        checked += 1
+    found = checked = 0
+    began = time.monotonic()
+
+    def ask(code):
+        if str(code) in regions:
+            return code, 0, None, None
         try:
             total, item = probe_total("general", sources.GENERAL, key,
                                       {"cond[OPN_ATMY_GRP_CD::EQ]": str(code), "cond[SALS_STTS_CD::EQ]": "01"})
-            streak = 0
+            return code, total, item, None
         except HttpError as e:
-            streak += 1
-            if not retry:
-                failed.append(code)  # 마지막에 한 번 더 확인
-                pos += 1
-            if streak >= 5:
-                note(f"  · 지역 추가 확인을 잠시 멈춥니다: {e}")
+            return code, 0, None, e
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        while pos < len(todo) or failed:
+            if checked >= MAX_FINE_PER_RUN or used["general"] >= BUDGET["general"] - 1500 \
+                    or time_left() < 1200 or time.monotonic() - began > MAX_FINE_SECONDS:
+                break  # 남은 호출·시간은 정기 갱신 몫
+            retry = pos >= len(todo)
+            size = min(25, MAX_FINE_PER_RUN - checked)
+            chunk = failed[:size] if retry else todo[pos:pos + size]
+            results = list(pool.map(ask, chunk))
+            errs = [r for r in results if r[3] is not None]
+            if len(errs) == len(results) and (len(results) > 3 or not retry):  # 서버가 멈춘 것 같으면 자리를 옮기지 않고 다음 실행에
+                note(f"  · 지역 추가 확인을 잠시 멈춥니다: {errs[0][3]}")
                 break
-            continue
-        if not retry:
-            pos += 1
-        if total and item and str(code) not in regions:
-            regions[str(code)] = {"last": "00000000", "estimate": total,
-                                  "name": region_name(item.get("ROAD_NM_ADDR") or item.get("LOTNO_ADDR") or "")}
-            found += 1
-            note(f"  · 새 지역 {code} {regions[str(code)]['name']} ({total}곳)")
+            checked += len(chunk)
+            if retry:
+                failed = failed[size:]
+            else:
+                pos += len(chunk)
+                failed += [r[0] for r in errs]  # 마지막에 한 번 더 확인
+            for code, total, item, _ in results:
+                if total and item:
+                    regions[str(code)] = {"last": "00000000", "estimate": total,
+                                          "name": region_name(item.get("ROAD_NM_ADDR") or item.get("LOTNO_ADDR") or "")}
+                    found += 1
+                    note(f"  · 새 지역 {code} {regions[str(code)]['name']} ({total}곳)")
     meta["fine_pos"], meta["fine_fail"] = pos, failed
     if pos >= len(todo) and not failed:
         meta.update({"fine_done": TODAY, "fine_pos": 0})
@@ -612,7 +627,6 @@ def build_region(code: str, info: dict, keys: dict) -> bool:
     kstate = load(STATE / "kakao" / f"{code}.json", {})
     for i in renamed:
         kstate.pop(i, None)  # 저장은 아래에서 결과를 실제로 반영할 때 한다
-    kmatched = 0  # 새 카카오 매칭은 모든 지역 데이터를 먼저 만든 뒤 따로 진행한다.
 
     rows = []
     for r in records:
@@ -649,7 +663,9 @@ def build_region(code: str, info: dict, keys: dict) -> bool:
         info["model_ok"] = TODAY
     info.update({"last": TODAY, "count": len(rows), "bbox": [min(lats), min(lngs), max(lats), max(lngs)],
                  "sha": hashlib.sha256(blob).hexdigest(), "size": len(blob), "model": mcount})
-    note(f"  · {code} {info.get('name','')}: {len(rows)}곳 (모범 {mcount}, 카카오 매칭 +{kmatched})")
+    nopos = len(records) - len(rows)
+    info["nopos"] = nopos  # 공공데이터에 좌표가 없어 지도에 못 올린 곳
+    note(f"  · {code} {info.get('name','')}: {len(rows)}곳 (모범 {mcount}, 좌표 없음 {nopos})")
     return True
 
 
