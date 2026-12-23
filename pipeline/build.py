@@ -17,6 +17,7 @@ import os
 import pathlib
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from . import blog, sources
 from .classify import clean_text, classify, name_similarity, norm_name
@@ -121,15 +122,22 @@ def fetch_all(api: str, url: str, key: str, cond: dict, page_size: int) -> list 
         note(f"  · {api} 오늘 한도 부족으로 다음 실행에 처리 (필요 {pages}장)")
         used[api] -= 1
         return None
-    for page in range(2, pages + 1):
-        if time_left() < 300:
-            return None
-        used[api] += 1
+    def one(page):
         _, payload = get_json(url, {**params, "pageNo": str(page)}, pause=0.05)
         _, more, code, msg = _items(payload)
         if code not in ("0", "00", ""):
             raise HttpError(200, f"결과코드 {code} {msg}")
-        items.extend(more)
+        return more
+
+    rest_pages = list(range(2, pages + 1))
+    with ThreadPoolExecutor(max_workers=4) as pool:  # 응답이 느린 날에도 밀리지 않게 4쪽씩 동시에
+        for i in range(0, len(rest_pages), 12):
+            if time_left() < 300:
+                return None
+            chunk = rest_pages[i:i + 12]
+            used[api] += len(chunk)
+            for more in pool.map(one, chunk):  # 순서 그대로 이어 붙인다
+                items.extend(more)
     if len(items) < total:
         note(f"  · {api} 건수 불일치 (기대 {total}, 받음 {len(items)}) — 이번 결과는 쓰지 않음")
         return None
@@ -224,7 +232,6 @@ def fine_pending(regions: dict) -> bool:
 
 def discover_fine(regions: dict, key: str) -> int:
     """촘촘한 지역 코드 확인을 이어서 진행(5개씩 동시에). 반환: 이번에 새로 찾은 지역 수."""
-    from concurrent.futures import ThreadPoolExecutor
     if not fine_pending(regions):
         return 0
     meta = regions.setdefault("_meta", {})
@@ -504,7 +511,6 @@ def blog_stale(v) -> bool:
 
 def blog_update(rows: list, bstate: dict, key: str) -> int:
     """카카오 매칭된 식당만(진짜 있는 가게) 블로그 검색. 6곳씩 동시에 물어 빠르게. 반환: 새로 확인한 수."""
-    from concurrent.futures import ThreadPoolExecutor
     headers = {"Authorization": f"KakaoAK {key}"}
     chains = chain_names()
     today = NOW.date()
