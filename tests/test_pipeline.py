@@ -398,3 +398,15 @@ class V19Test(unittest.TestCase):
         self.assertEqual([r[10] for r in rows], ["", "2"])
         self.assertFalse((build.STATE / "reset_ids.json").exists())
         self.assertEqual(build.apply_reset({"3330000": {}}), 0)
+
+    def test_timeout_does_not_mark_empty(self):
+        def down(url, params=None, headers=None, **kw):
+            raise safehttp.HttpError(0, "timed out")
+        info = {}
+        with mock.patch.object(build, "get_json", side_effect=down):
+            with self.assertRaises(safehttp.HttpError):
+                build.build_region("4251000", info, {"general": "k", "rest": "k", "model": "", "kakao": ""})
+        self.assertNotIn("empty", info)
+        with mock.patch.object(build, "get_json", side_effect=lambda *a, **k: page([], 0)):
+            self.assertFalse(build.build_region("4251000", info, {"general": "k", "rest": "k", "model": "", "kakao": ""}))
+        self.assertEqual(info["empty"], build.TODAY)

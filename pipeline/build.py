@@ -130,7 +130,7 @@ def fetch_all(api: str, url: str, key: str, cond: dict, page_size: int) -> list 
         return more
 
     rest_pages = list(range(2, pages + 1))
-    with ThreadPoolExecutor(max_workers=4) as pool:  # 응답이 느린 날에도 밀리지 않게 4쪽씩 동시에
+    with ThreadPoolExecutor(max_workers=3) as pool:  # 응답이 느린 날에도 밀리지 않게 3쪽씩 동시에
         for i in range(0, len(rest_pages), 12):
             if time_left() < 300:
                 return None
@@ -231,7 +231,7 @@ def fine_pending(regions: dict) -> bool:
 
 
 def discover_fine(regions: dict, key: str) -> int:
-    """촘촘한 지역 코드 확인을 이어서 진행(5개씩 동시에). 반환: 이번에 새로 찾은 지역 수."""
+    """촘촘한 지역 코드 확인을 이어서 진행(3개씩 동시에). 반환: 이번에 새로 찾은 지역 수."""
     if not fine_pending(regions):
         return 0
     meta = regions.setdefault("_meta", {})
@@ -253,7 +253,7 @@ def discover_fine(regions: dict, key: str) -> int:
         except HttpError as e:
             return code, 0, None, e
 
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:
         while pos < len(todo) or failed:
             if checked >= MAX_FINE_PER_RUN or used["general"] >= BUDGET["general"] - 1500 \
                     or time_left() < 1200 or time.monotonic() - began > MAX_FINE_SECONDS:
@@ -391,7 +391,7 @@ def kakao_match(records: list, kakao_state: dict, key: str) -> int:
     matched = 0
     headers = {"Authorization": f"KakaoAK {key}"}
     for r in records:
-        if used["kakao"] >= BUDGET["kakao"] or time_left() < 600:
+        if used["kakao"] >= BUDGET["kakao"] or time_left() < 700:
             break
         prev = kakao_state.get(r["id"])
         if prev and not kakao_retry(prev):
@@ -650,6 +650,8 @@ def build_region(code: str, info: dict, keys: dict) -> bool:
     info["geo"] = 2  # 새 좌표 변환으로 만든 파일
     if not rows:
         note(f"  · {code} 결과 0건 — 파일을 바꾸지 않음")
+        if not records and not info.get("count"):
+            info["empty"] = TODAY  # 정말 가게가 없는 코드만(시간 부족·오류로 못 받은 곳은 다음 실행에 다시)
         return False
 
     if old and len(old.get("r", [])) > 200 and len(rows) < 0.6 * len(old["r"]):
@@ -667,6 +669,7 @@ def build_region(code: str, info: dict, keys: dict) -> bool:
     blob = path.read_bytes()
     if code in MODEL_OK:
         info["model_ok"] = TODAY
+    info.pop("empty", None)
     info.update({"last": TODAY, "count": len(rows), "bbox": [min(lats), min(lngs), max(lats), max(lngs)],
                  "sha": hashlib.sha256(blob).hexdigest(), "size": len(blob), "model": mcount})
     nopos = len(records) - len(rows)
@@ -811,21 +814,25 @@ def main() -> None:
     def run_regions(codes: list) -> bool:
         """False를 돌려주면 중단(키 문제·한도·시간)."""
         nonlocal done
+        down = 0
         for code in codes:
             info = regions[code]
             if not is_stale(info):
                 continue
-            if time_left() < 420 or used["general"] >= BUDGET["general"] - 5:
+            if time_left() < 1100 or used["general"] >= BUDGET["general"] - 5:  # 나머지 시간은 카카오·블로그 몫
                 return False
             try:
                 if build_region(code, info, keys):
                     done += 1
-                elif not info.get("count") and used["general"] < BUDGET["general"] - 5:
-                    info["empty"] = TODAY
+                down = 0
             except HttpError as e:
                 note(f"  · {code} 실패: {e} {e.body[:160]}")
                 if "SERVICE_KEY" in e.body or "SERVICE KEY" in e.body or e.status in (401, 403):
                     note("⚠️ 공공데이터 키 또는 활용신청 문제로 중단합니다.")
+                    return False
+                down += 1
+                if down >= 2:  # 서버가 멈춘 날: 기다리느라 시간을 다 쓰지 않고 카카오·블로그 일을 한다
+                    note("⚠️ 공공데이터 서버가 응답하지 않아 다음 실행에서 이어 합니다.")
                     return False
             finally:
                 checkpoint()
@@ -844,11 +851,11 @@ def main() -> None:
             run_regions(others)
 
         # 남은 카카오 한도로 부산부터 매칭을 이어 간다.
-        if keys["kakao"] and used["kakao"] < BUDGET["kakao"] and time_left() > 600:
+        if keys["kakao"] and used["kakao"] < BUDGET["kakao"] and time_left() > 750:
             retried = 0
             for code in sorted([c for c in regions if not c.startswith("_")], key=lambda c: (0 if int(c) in BUSAN else 1, c)):
                 path = REGION_DIR / f"{code}.json"
-                if not path.exists() or used["kakao"] >= BUDGET["kakao"] or time_left() < 420:
+                if not path.exists() or used["kakao"] >= BUDGET["kakao"] or time_left() < 750:
                     continue
                 kpath = STATE / "kakao" / f"{code}.json"
                 kstate = load(kpath, {})
@@ -873,7 +880,7 @@ def main() -> None:
         # 새 칸(blog, menu, hours)을 모든 지역 파일에 먼저 붙인다 (호출 없음, 이름 기반 메뉴가 바로 생김)
         for code in [c for c in regions if not c.startswith("_")]:
             path = REGION_DIR / f"{code}.json"
-            if not path.exists() or time_left() < 600:
+            if not path.exists() or time_left() < 450:
                 continue
             data = load(path, {})
             rows_ = data.get("r", [])
