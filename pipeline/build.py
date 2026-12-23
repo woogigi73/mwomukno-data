@@ -767,6 +767,39 @@ def apply_reset(regions: dict) -> int:
     return n
 
 
+def kakao_stage(regions: dict, key: str, checkpoint) -> int:
+    """모든 지역의 카카오 장소 ID 찾기. 반환: 확인한 가게 수."""
+    count = 0
+    retried = 0
+    order = sorted([c for c in regions if not c.startswith("_")], key=lambda c: (0 if int(c) in BUSAN else 1, c))
+    # 전국의 '처음 찾는 가게'(새 지역·상호 변경)를 다 끝낸 뒤에 '예전에 못 찾은 가게'를 다시 찾는다
+    for redo, code in [(False, c) for c in order] + [(True, c) for c in order]:
+        path = REGION_DIR / f"{code}.json"
+        if not path.exists() or used["kakao"] >= BUDGET["kakao"] or time_left() < 750:
+            continue
+        kpath = STATE / "kakao" / f"{code}.json"
+        kstate = load(kpath, {})
+        data = load(path, {})
+        if redo:
+            pending = [r for r in data.get("r", []) if kakao_retry(kstate.get(r[0]))][:max(0, KAKAO_RETRY_PER_RUN - retried)]
+            retried += len(pending)
+        else:
+            pending = [r for r in data.get("r", []) if r[0] not in kstate]
+        if not pending:
+            continue
+        recs = [{"id": r[0], "name": r[1], "lat": r[4] / 1e6, "lng": r[5] / 1e6, "addr": r[6]} for r in pending]
+        n = kakao_match(recs, kstate, key)
+        count += len(recs)
+        save(kpath, kstate)
+        if sync_kakao(data["r"], kstate):
+            save(path, data, compact_lines=True)
+            blob = path.read_bytes()
+            regions[code].update({"sha": hashlib.sha256(blob).hexdigest(), "size": len(blob)})
+            note(f"  · {code} 카카오 추가 매칭 {n}곳")
+        checkpoint()
+    return count
+
+
 def kakao_left(regions: dict) -> bool:
     """카카오 매칭이 아직 안 됐거나 다시 찾아볼 식당이 남아 있는가(부산 우선 확인)."""
     for code in sorted([c for c in regions if not c.startswith("_")], key=lambda c: (0 if int(c) in BUSAN else 1, c)):
@@ -852,30 +885,7 @@ def main() -> None:
 
         # 남은 카카오 한도로 부산부터 매칭을 이어 간다.
         if keys["kakao"] and used["kakao"] < BUDGET["kakao"] and time_left() > 750:
-            retried = 0
-            for code in sorted([c for c in regions if not c.startswith("_")], key=lambda c: (0 if int(c) in BUSAN else 1, c)):
-                path = REGION_DIR / f"{code}.json"
-                if not path.exists() or used["kakao"] >= BUDGET["kakao"] or time_left() < 750:
-                    continue
-                kpath = STATE / "kakao" / f"{code}.json"
-                kstate = load(kpath, {})
-                data = load(path, {})
-                new_ = [r for r in data.get("r", []) if r[0] not in kstate]
-                again = [r for r in data.get("r", []) if kakao_retry(kstate.get(r[0]))][:max(0, KAKAO_RETRY_PER_RUN - retried)]
-                retried += len(again)
-                pending = new_ + again
-                if not pending:
-                    continue
-                recs = [{"id": r[0], "name": r[1], "lat": r[4] / 1e6, "lng": r[5] / 1e6, "addr": r[6]} for r in pending]
-                n = kakao_match(recs, kstate, keys["kakao"])
-                kakao_new += len(recs)
-                save(kpath, kstate)
-                if sync_kakao(data["r"], kstate):
-                    save(path, data, compact_lines=True)
-                    blob = path.read_bytes()
-                    regions[code].update({"sha": hashlib.sha256(blob).hexdigest(), "size": len(blob)})
-                    note(f"  · {code} 카카오 추가 매칭 {n}곳")
-                checkpoint()
+            kakao_new += kakao_stage(regions, keys["kakao"], checkpoint)
 
         # 새 칸(blog, menu, hours)을 모든 지역 파일에 먼저 붙인다 (호출 없음, 이름 기반 메뉴가 바로 생김)
         for code in [c for c in regions if not c.startswith("_")]:

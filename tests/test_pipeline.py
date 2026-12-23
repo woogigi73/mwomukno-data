@@ -410,3 +410,24 @@ class V19Test(unittest.TestCase):
         with mock.patch.object(build, "get_json", side_effect=lambda *a, **k: page([], 0)):
             self.assertFalse(build.build_region("4251000", info, {"general": "k", "rest": "k", "model": "", "kakao": ""}))
         self.assertEqual(info["empty"], build.TODAY)
+
+    def test_new_shops_before_retries(self):
+        """부산의 예전 미확인 가게보다 다른 지역의 새 가게를 먼저 카카오에서 찾는다."""
+        row = lambda i: [i, i, "b", "한식", 35100000, 129100000, "부산광역시 해운대구 1", "", 0, 0, "", "", -1, "", "", ""]
+        regions = {}
+        for code, ids in (("3330000", ["old1", "old2"]), ("4201000", ["new1"])):
+            build.save(build.REGION_DIR / f"{code}.json", {"v": 1, "c": code, "n": "x", "u": build.TODAY, "cols": build.COLS,
+                                                           "r": [row(i) for i in ids]}, compact_lines=True)
+            regions[code] = {"last": build.TODAY, "count": len(ids), "name": "x"}
+        build.save(build.STATE / "kakao" / "3330000.json", {"old1": ["", "20260101"], "old2": ["", "20260101"]})
+        seen = []
+
+        def spy(recs, kstate, key):
+            for r in recs:
+                seen.append(r["id"])
+                kstate[r["id"]] = ["", build.TODAY]
+            return 0
+
+        with mock.patch.object(build, "kakao_match", side_effect=spy):
+            self.assertEqual(build.kakao_stage(regions, "k", lambda: None), 3)
+        self.assertEqual(seen, ["new1", "old1", "old2"])
