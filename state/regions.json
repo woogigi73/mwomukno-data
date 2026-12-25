@@ -12,8 +12,8 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 종로구",
-  "sha": "b97053e8fd726c5172d85285711c1e954425e2f50229e068781773d3c22b87c7",
-  "size": 1568780
+  "sha": "9bb434d43976f083b05c70c2160e5fd92843eb11ee2ceccfad2858e52e7032f6",
+  "size": 1568769
  },
  "3010000": {
   "bbox": [
@@ -28,7 +28,7 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 중구",
-  "sha": "6a3a872ad53a25ec10601935796e18d9fe34e1fced27ba0e10b308ddf21291ce",
+  "sha": "d2c1074112c09b507c497ad8281e7c8e677d00b533ad85d87abf683f2e79ddd6",
   "size": 1536132
  },
  "3020000": {
@@ -44,8 +44,8 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 용산구",
-  "sha": "aa50a2103b01290871aa403bba064c081604c70cc0036855a97bd9b4ed6515f6",
-  "size": 1200390
+  "sha": "81bce9072431265248351f3d4e4625380143e9aef48115940d10d2ab3964d48b",
+  "size": 1200346
  },
  "3030000": {
   "bbox": [
@@ -76,8 +76,8 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 광진구",
-  "sha": "3edc9ce83fa2cc355af356048f1c1dfd8f934d527547951fffcc8ae1fa1c3870",
-  "size": 1033259
+  "sha": "0a51bbfc4b7a3b913419340b763e5a2494c5aed2c019cfdbf2334dd16a8d27a4",
+  "size": 1033229
  },
  "3050000": {
   "bbox": [
@@ -92,7 +92,7 @@
   "last": "20261221",
   "model": 0,
   "name": "서울특별시 동대문구",
-  "sha": "6b259d627cebc45bb909387dd13fe81aae05b409f4f08d1bccafa1db89b3049a",
+  "sha": "df35a9d63c91559b5642bac790795019069e221355d35768d7bb580496cb63de",
   "size": 956919
  },
  "3060000": {
@@ -108,8 +108,8 @@
   "last": "20261221",
   "model": 0,
   "name": "서울특별시 중랑구",
-  "sha": "37f53d23eade5302282f48a7ca31aaf1a0a4ab699a55adcc738bd7a183a95ca5",
-  "size": 826559
+  "sha": "e10839267342fb89b8aac136dbe4745bfacfb10dfc1cb7273d1177023de3500d",
+  "size": 826537
  },
  "3070000": {
   "bbox": [
@@ -124,8 +124,8 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 성북구",
-  "sha": "c04e8dc6859cf229974a2016d98007d3ee8ee4ea04b6b2dcfe50f3b264ed927d",
-  "size": 953486
+  "sha": "8d96027acb503abadb0f6efd24b85969d9cc563cc2f231190fd003adcb68ca66",
+  "size": 953464
  },
  "3080000": {
   "bbox": [
@@ -140,8 +140,8 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 강북구",
-  "sha": "e76f8710aef55682e221ceae75b8d07157e097092a458654ebce5da193fb3802",
-  "size": 720331
+  "sha": "b31474db544df5d0482ac59c4f1a086257ad6f0af89726b21e9d2e01f6d9c67f",
+  "size": 720320
  },
  "3090000": {
   "bbox": [
@@ -156,8 +156,8 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 도봉구",
-  "sha": "b95942ddc2fbef822559fb1e867e92b153bdf096bbd9cb2a91ba0233436a35b4",
-  "size": 539439
+  "sha": "d2465b815245aaa0c110276d014a553ed3e28cf59da2bffdade6d9417a3d9ec8",
+  "size": 539395
  },
  "3100000": {
   "bbox": [
@@ -172,8 +172,8 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 노원구",
-  "sha": "be15e0ee55cf53f9315f49ee3d9aba63a1c463be4ee160578f90eb774d6f2381",
-  "size": 912637
+  "sha": "e59486d141b47da7fc87fe6c04fcdde1de5f93c583b178945d0c71f32a836d0f",
+  "size": 912615
  },
  "3110000": {
   "bbox": [
@@ -188,8 +188,8 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 은평구",
-  "sha": "bccc332c77ef30504b1c64c490928488f4e4ae8b6b8474b65ff56ca0cbb4af05",
-  "size": 843108
+  "sha": "4c4435b8e547e6cdd8cea7c9741c63558abf53742d055229a3bd67c4a769db4b",
+  "size": 843097
  },
  "3120000": {
   "bbox": [
@@ -204,8 +204,8 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 서대문구",
-  "sha": "cb9c07565f6332040a6809fe4658d203f48a55b57e134f74791bcd6549643482",
-  "size": 888904
+  "sha": "dd04d5eeaf61bc8d6db5f6006058c63b9a62a0831be94d9d781ccd068b49180b",
+  "size": 888898
  },
  "3130000": {
   "bbox": [
@@ -220,8 +220,8 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 마포구",
-  "sha": "323f633650793f65da2aae9dc333369f4d6d40c0028dcd4390dadfccafa03691",
-  "size": 1935815
+  "sha": "7a95b57e923bd7f2eba01f779614b844141f8604cb9efa65d0c1f76e49ecb56d",
+  "size": 1935821
  },
  "3140000": {
   "bbox": [
@@ -236,8 +236,8 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 양천구",
-  "sha": "a7e531f02498e4fab41c0701ed78e9c9cbc36fde0de451b460cdfb8e250b6b50",
-  "size": 767348
+  "sha": "f29ab442966dd72926d06a3801b584e643e6bbb26dca1ca8268e06cf0728c911",
+  "size": 767329
  },
  "3150000": {
   "bbox": [
@@ -252,8 +252,8 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 강서구",
-  "sha": "a4b78b863a2c710844f16121586c4a5808cb12675e7a7cf9c487c8ab567062ba",
-  "size": 1509441
+  "sha": "b120bc1f3ef531bb90e013b54659c587513286d1814fdbc87fba473738d61ad5",
+  "size": 1509436
  },
  "3160000": {
   "bbox": [
@@ -268,8 +268,8 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 구로구",
-  "sha": "fcf6c24dcc35c187b4d69bc5ea02a1c1d08d4641dd700315605435e815a0d5f5",
-  "size": 989018
+  "sha": "68103c99eeab87fbe1a6d009ff89f99d694bf35dcfde7e5574cf840b5f05a852",
+  "size": 989007
  },
  "3170000": {
   "bbox": [
@@ -284,7 +284,7 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 금천구",
-  "sha": "45c47f7626d62c98031158f70bc651e5618f078f2bd68945dbb0b17597ee78da",
+  "sha": "21ded60d3ec2a3ac92ce24d2aca7b3ab87647e94e7f9ce95057f11f62540e234",
   "size": 808136
  },
  "3180000": {
@@ -300,8 +300,8 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 영등포구",
-  "sha": "17ffd412a2abd90d51bdc5936ff16e4520068d46fc32bed9412f3ce400cfbf47",
-  "size": 1760842
+  "sha": "41b7bd0d5cffb1c82281ffbbfae2e07ba45025edfeaf4547911bf3c1f9f74cf4",
+  "size": 1760830
  },
  "3190000": {
   "bbox": [
@@ -316,7 +316,7 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 동작구",
-  "sha": "b96007a5c98ae7c8b42b9b69176530ce4cb7637504ec6649f0a41e2cf04a578e",
+  "sha": "a693c83fb87af455d366fb159a34041d4f1adb187f0d81185e12fa9d31dbe669",
   "size": 793783
  },
  "3200000": {
@@ -364,8 +364,8 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 강남구",
-  "sha": "cf1e47424a11cd62eaa967087cfc1411bd69d824a91d53b92ae4446f7c3d1ec1",
-  "size": 3093708
+  "sha": "4fa118a30246e29a473321bf9916bd03d3c575a99fab0b7d1ee648ec17b0d808",
+  "size": 3093737
  },
  "3230000": {
   "bbox": [
@@ -380,8 +380,8 @@
   "last": "20261222",
   "model": 0,
   "name": "서울특별시 송파구",
-  "sha": "7e29b4a0bf691ed10b2577fe803bb4f6887ad9cc32f039009cb12db7a997cbbb",
-  "size": 1652899
+  "sha": "3fc7d213427ce884af5fe89b34d60368fb74ca7953b25ea8d114c742f6e1332d",
+  "size": 1652910
  },
  "3240000": {
   "bbox": [
@@ -415,8 +415,8 @@
   "model_ok": "20261224",
   "name": "부산광역시 중구",
   "nopos": 54,
-  "sha": "c9ad98b044be479022e302a806ad048962f8613f888c00cc47521ffb2df03ecb",
-  "size": 498642
+  "sha": "20b1beb4c325ea505fa62f4042038282f5235f19dba0505043135b443760cc4a",
+  "size": 498620
  },
  "3260000": {
   "bbox": [
@@ -453,7 +453,7 @@
   "model_ok": "20261224",
   "name": "부산광역시 동구",
   "nopos": 25,
-  "sha": "824339d910ccddf68a50876225b8b4061ad4b41c9974037cbb6671b61ec3c4f7",
+  "sha": "3935d17f6a7daf74f9214462aac72626764dbbed4603c7cbebf43bc7c22e2f1a",
   "size": 320033
  },
  "3280000": {
@@ -491,7 +491,7 @@
   "model_ok": "20261224",
   "name": "부산광역시 부산진구",
   "nopos": 57,
-  "sha": "a0d03fedf6d4c96a653d3e98127e2ed8128fc7b98d34e02c394974d74709f317",
+  "sha": "3dbf78c1c3c5dc853543ea705da01647469d27fff1e4cde5e0c2cc81bbed9c9c",
   "size": 1356126
  },
  "3300000": {
@@ -510,7 +510,7 @@
   "model_ok": "20261224",
   "name": "부산광역시 동래구",
   "nopos": 17,
-  "sha": "5efb703988ee16cc12d0025e4c10b703c62d7709669a9d6d031f716c3f2383c0",
+  "sha": "39b2aa5431091700456f698a3d7df18e06665ac68eb46882a316ec98b9279366",
   "size": 756937
  },
  "3310000": {
@@ -529,7 +529,7 @@
   "model_ok": "20261224",
   "name": "부산광역시 남구",
   "nopos": 49,
-  "sha": "3e6058aa19c1114db59b380d1e3a6ab6579e783d6a0a71efa910a4746410ae0f",
+  "sha": "8c05fde8e396fd50cbb405cbfc54ba44ae677a2c9148976f57961f39d56766eb",
   "size": 633438
  },
  "3320000": {
@@ -548,7 +548,7 @@
   "model_ok": "20261224",
   "name": "부산광역시 북구",
   "nopos": 16,
-  "sha": "db1e59dc90cb84174ce81deed02f4dc4ce5d0481f68bf1ae12385ba667b5fcfc",
+  "sha": "6c59dcefef30534a0234d2e10498d94d1b58f52518b8f2a0e78772250dd17b05",
   "size": 561562
  },
  "3330000": {
@@ -567,8 +567,8 @@
   "model_ok": "20261224",
   "name": "부산광역시 해운대구",
   "nopos": 54,
-  "sha": "e157613111414e2e13c71284bf6571c98e62679748b317f50a2842982b9b3d9c",
-  "size": 1090017
+  "sha": "c9bcc23fd65bd3b119026dad2a93010d01bf4f89e60e3cb7fd6e14139207282c",
+  "size": 1090023
  },
  "3340000": {
   "bbox": [
@@ -586,8 +586,8 @@
   "model_ok": "20261224",
   "name": "부산광역시 사하구",
   "nopos": 22,
-  "sha": "f44f893809aeb122ce3ad6163d58d246ec35634fc2f6903fc6726127d0587853",
-  "size": 699431
+  "sha": "0e5e1331b181c42194db57ed553844736012af3252646f0b9fb35ca126e17bd5",
+  "size": 699420
  },
  "3350000": {
   "bbox": [
@@ -605,7 +605,7 @@
   "model_ok": "20261224",
   "name": "부산광역시 금정구",
   "nopos": 29,
-  "sha": "ad46928af12597e4731374c0f1a5c8bf1b3d6ab5b49da50d033b55b56c9208ed",
+  "sha": "8441957dd133a4c019386138df1f9da5aafc82694be3667a7339bc6abd7929bf",
   "size": 659743
  },
  "3360000": {
@@ -643,7 +643,7 @@
   "model_ok": "20261224",
   "name": "부산광역시 연제구",
   "nopos": 35,
-  "sha": "c4919d771257d8dc504fdec18bd74024a89d36c64792ffd35128aff1cea26ea2",
+  "sha": "db1d8a95242eb2e8b2ed17432bcb494e883f0ded627b71efb403c9f98c10d25f",
   "size": 581010
  },
  "3380000": {
@@ -681,8 +681,8 @@
   "model_ok": "20261224",
   "name": "부산광역시 사상구",
   "nopos": 32,
-  "sha": "a56d35e2602534204cc658e4510761eeffc82e7302d3368ac91d3ec07764c875",
-  "size": 571646
+  "sha": "6eef442e15a716149ac38be93c521532d10f7d323c6eb22bdb296bb7e1f4f3ca",
+  "size": 571640
  },
  "3400000": {
   "bbox": [
@@ -700,7 +700,7 @@
   "model_ok": "20261224",
   "name": "부산광역시 기장군",
   "nopos": 47,
-  "sha": "cb2fd4cfe333d90cfe29d75a200d802564b31e44b8767d326e46bee7777cd51b",
+  "sha": "5dde62fb785900fc5a40f40c2ef09d7b6acb9c11c3e5ec16df4d2bae75058fed",
   "size": 607441
  },
  "3410000": {
@@ -716,8 +716,8 @@
   "last": "20261222",
   "model": 0,
   "name": "대구광역시 중구",
-  "sha": "0742ad671cfb9019067a2f8ddaf0c3af6dce5a2edae4c5c3d4285a1166d4d25c",
-  "size": 741922
+  "sha": "c2d1f6fdd8f4076492c9c91e8275ee4da3e7151ef95b79a7bbf8964b0d53bb56",
+  "size": 741933
  },
  "3420000": {
   "bbox": [
@@ -748,7 +748,7 @@
   "last": "20261222",
   "model": 0,
   "name": "대구광역시 서구",
-  "sha": "6983d77d32215481da9c1abdd7ed752fa481c8053d846c4c6fec2c7715dc0a09",
+  "sha": "d16986646235918ee7dd2c54676d00c42319cbc51b37da69ba7531fc0ad42520",
   "size": 487990
  },
  "3440000": {
@@ -796,7 +796,7 @@
   "last": "20261222",
   "model": 0,
   "name": "대구광역시 수성구",
-  "sha": "5c6e8b2cd83236b49de1e5674fc1428d8752621ae6348ab6785bff774a8ece12",
+  "sha": "3c9d54f18db710db38716c69ed5f5073cb4dc4fae3414b887e014fc391a3d380",
   "size": 1108981
  },
  "3470000": {
@@ -812,7 +812,7 @@
   "last": "20261222",
   "model": 0,
   "name": "대구광역시 달서구",
-  "sha": "d2eac40480354620aca34842923746da86c97246caf412a597a2114a852b5175",
+  "sha": "0c128ea85fdcee628897d96d36f0b5eafc777313db893124c500811ce17ae2d2",
   "size": 1421771
  },
  "3480000": {
@@ -828,8 +828,8 @@
   "last": "20261222",
   "model": 0,
   "name": "대구광역시 달성군",
-  "sha": "20766fcf9030bd0312f97f33a7b8133dc4990cd849738141d35fcf236d4847a2",
-  "size": 690638
+  "sha": "e8922499103db3b1f5c8dc87f1f3521fad57bb6df4f5cabdb4e2df1ea7ef63eb",
+  "size": 690649
  },
  "3491000": {
   "bbox": [
@@ -844,7 +844,7 @@
   "last": "20261223",
   "model": 0,
   "name": "인천광역시 영종구",
-  "sha": "b02c7726b43650a3ac2fa0de5713d8050fb0b82bc8b188ecf273a3ca7e2e0233",
+  "sha": "1a08bf52a9c47d3824847665ff688b85883c30beec54d7d939cd564b11f4aa86",
   "size": 81930
  },
  "3501000": {
@@ -876,7 +876,7 @@
   "last": "20261223",
   "model": 0,
   "name": "인천광역시 미추홀구",
-  "sha": "949d167c0b6940a21302eba74e7c799e6cd274132e673d9c0c4bcd4b2c64c94c",
+  "sha": "05cdd66268b163ac95512ee1acb63234e5addc447775e9fb76052ffa6cf029bc",
   "size": 1034876
  },
  "3520000": {
@@ -908,7 +908,7 @@
   "last": "20261222",
   "model": 0,
   "name": "인천광역시 남동구",
-  "sha": "fee424e28fb659158734d399ebf845c043835263d6c6340db13c7e2ed7a9218c",
+  "sha": "ab24a2602bfb38a39d9b5d2fd97a041bb50dd4541010f0b38516a30b6826164f",
   "size": 1286958
  },
  "3540000": {
@@ -924,7 +924,7 @@
   "last": "20261222",
   "model": 0,
   "name": "인천광역시 부평구",
-  "sha": "e5671df87bf8d44a3ce5a42cf46956d77bcc038826660891de454cf360974d25",
+  "sha": "aa8a85c83a65fbe00dd8883afd01fd24c02c0c98003a2032ea251d726e40b412",
   "size": 1135699
  },
  "3550000": {
@@ -940,7 +940,7 @@
   "last": "20261222",
   "model": 0,
   "name": "인천광역시 계양구",
-  "sha": "f90fe812444ca3145bcfca9538641680e081153f7eb85102dd48be10fc87ad6b",
+  "sha": "6e6395f0b29bda5f4e5fb137fb30147a1afd94cfab4f8393bfeb29bf51deaca7",
   "size": 623131
  },
  "3561000": {
@@ -1020,8 +1020,8 @@
   "last": "20261222",
   "model": 0,
   "name": "대전광역시 동구",
-  "sha": "755cca77a8ad9195741ed35a819e3dc3a4623be634f1aadd1767251953257c23",
-  "size": 619255
+  "sha": "0285c896227ea1550a434e5947348db0bb2ae428e196869bf28911feeb837baa",
+  "size": 619249
  },
  "3650000": {
   "bbox": [
@@ -1052,8 +1052,8 @@
   "last": "20261222",
   "model": 0,
   "name": "대전광역시 서구",
-  "sha": "9317824799d8060204ad633e2b96ee25d51d76f7d7ed9298a985d95cffc2c81f",
-  "size": 1398384
+  "sha": "b1efc4546017f7c4c11503b4e10675cc081fc506f0f49227b65c4d5e70ce7b1f",
+  "size": 1398395
  },
  "3670000": {
   "bbox": [
@@ -1100,7 +1100,7 @@
   "last": "20261222",
   "model": 0,
   "name": "울산광역시 중구",
-  "sha": "b68fae51f72694b96cc572028fca45f3ec344d36c4f4666ada8570ebc7705678",
+  "sha": "5f29f99467a9f2fcc3e2bf9c9d9fc8c58ab3e0ddeb92e8c011986721fc027402",
   "size": 561409
  },
  "3700000": {
@@ -1116,8 +1116,8 @@
   "last": "20261222",
   "model": 0,
   "name": "울산광역시 남구",
-  "sha": "4406f8acc10453749a8e2e1b00a9ad40ce9b34e911f51d948a2b5581e3c59f38",
-  "size": 1179022
+  "sha": "271b77d312831f6f7a1183212f41ff21331b5720448f8a90f64599da43f6f6e7",
+  "size": 1179016
  },
  "3710000": {
   "bbox": [
@@ -1132,8 +1132,8 @@
   "last": "20261222",
   "model": 0,
   "name": "울산광역시 동구",
-  "sha": "c0cf9e4f0bec236cf07eb3e770fdbfaff487fc9df2677ef9d1dcfe4fd706a910",
-  "size": 452556
+  "sha": "e7b8b480b2b42cb7a1ff1e9bff4eacb82fd3389cd7a9d2c43e669e3aac3a5eea",
+  "size": 452550
  },
  "3720000": {
   "bbox": [
@@ -1148,8 +1148,8 @@
   "last": "20261222",
   "model": 0,
   "name": "울산광역시 북구",
-  "sha": "8aa092755bc44d916c3143b17de658cb1dd9387219f1fd00976c7feae26c53da",
-  "size": 554628
+  "sha": "b4b4df18f4972f9ccfbc7cad3647cd1b612d23b5fd0dff3bbfb7f7362615bb39",
+  "size": 554617
  },
  "3730000": {
   "bbox": [
@@ -1164,8 +1164,8 @@
   "last": "20261222",
   "model": 0,
   "name": "울산광역시 울주군",
-  "sha": "6a9eb188de17aeeb58e8da87440b74108e591d4ff0ba119ef8309d70af916c3c",
-  "size": 761408
+  "sha": "8f8b145fe181cec2ea40d7b980442cd728539c4ed066f9f42d370b866b556347",
+  "size": 761414
  },
  "3740000": {
   "bbox": [
@@ -1180,7 +1180,7 @@
   "last": "20261222",
   "model": 0,
   "name": "경기도 수원시",
-  "sha": "1fec32ec025697caf1ef27651f34b117a32371fe815bb4f73520b0166010d820",
+  "sha": "419b4d53ade04faf82111d3b057a7463c778ec7c3af8db676366d3e0c8f677e7",
   "size": 3221275
  },
  "3780000": {
@@ -1197,8 +1197,8 @@
   "model": 0,
   "name": "경기도 성남시",
   "nopos": 152,
-  "sha": "c412b7554606c8bc7d5e0afc2205a14492d1715a52618ae357d46e450dde81ec",
-  "size": 2477894
+  "sha": "70d2616ba4ef4a38e674c9f9f40827b3be1e3cba802c7c48a2ba1a21f7b5d97f",
+  "size": 2477889
  },
  "3820000": {
   "bbox": [
@@ -1214,8 +1214,8 @@
   "model": 0,
   "name": "경기도 의정부시",
   "nopos": 62,
-  "sha": "4c8b81c7284fb080cc9f58f0df534add279b9e1629752c18c7678caf58ba3f4e",
-  "size": 1192682
+  "sha": "5daa1fe01bfda3123ffc35c50b8b5d50cf7b95df5d743f67b4f4f7d4a4f266e1",
+  "size": 1192638
  },
  "3830000": {
   "bbox": [
@@ -1248,8 +1248,8 @@
   "model": 0,
   "name": "경기도 부천시",
   "nopos": 100,
-  "sha": "f08dce35248afc894fc6241878208a1ff5a92b74c15fb90c80a89fb611c3d1fd",
-  "size": 2002387
+  "sha": "419fadcf4131813d16dd0176a1c333cd5d98986f77b17e4b4b6218ab59b53f3c",
+  "size": 2002321
  },
  "3900000": {
   "bbox": [
@@ -1265,7 +1265,7 @@
   "model": 0,
   "name": "경기도 광명시",
   "nopos": 13,
-  "sha": "bf671782ea77464003ecf16f2dd7076ea9790c1f6d22c135e8628a7caf4aacdb",
+  "sha": "50230d282e25065e70fa9fd5508580c6381e676386cb6bdc0a24bdaabbe73100",
   "size": 618187
  },
  "3910000": {
@@ -1282,8 +1282,8 @@
   "model": 0,
   "name": "경기도 평택시",
   "nopos": 261,
-  "sha": "b21fa8bc0240c8a3fbac28b9e7b7112aa1fcc5300d5e9c2faf2eed30e1db158b",
-  "size": 1919121
+  "sha": "263ac5f0a69789fd618c23db5e3835619af75b3ff578c66570952b3cfbb3bf52",
+  "size": 1919099
  },
  "3920000": {
   "bbox": [
@@ -1316,8 +1316,8 @@
   "model": 0,
   "name": "경기도 안산시",
   "nopos": 109,
-  "sha": "deda469ffd83772d81c8eabf6f714dd468beb7647fd5d07126afff115d840017",
-  "size": 1896880
+  "sha": "261e3d9f6c8d3e9b9494b45bb2bc40145b4c0c021c965855d31618a7e959e757",
+  "size": 1896924
  },
  "3940000": {
   "bbox": [
@@ -1333,8 +1333,8 @@
   "model": 0,
   "name": "경기도 고양시",
   "nopos": 471,
-  "sha": "b8e35d3353d94e6796b2e24f09fadd85464e424eea9c37c5ef630b2cd3464157",
-  "size": 2537592
+  "sha": "f114a56683eba6bc66ca07f5d2dffa86ceaebde71c58dd8c8143e354ae816a60",
+  "size": 2537584
  },
  "3970000": {
   "bbox": [
@@ -1350,8 +1350,8 @@
   "model": 0,
   "name": "경기도 과천시",
   "nopos": 64,
-  "sha": "3f376c70142b4062539bc1078983ed48f44cfb06bcbaa58dea36bff2f15e379f",
-  "size": 165650
+  "sha": "bc56290e277a11a2f6ff4e8cea7ebed29713a393bb922e312e5270f9d0e106d2",
+  "size": 165661
  },
  "3980000": {
   "bbox": [
@@ -1367,8 +1367,8 @@
   "model": 0,
   "name": "경기도 구리시",
   "nopos": 16,
-  "sha": "11c2bc1691a9ffe13e214547a5d836b9a77cf50e76fa42b6d0fa86d31f976836",
-  "size": 511904
+  "sha": "14deaf88369f02652d141c6abf8b86f11c4382d37f44bca3724db5655207c7eb",
+  "size": 511915
  },
  "3990000": {
   "bbox": [
@@ -1384,8 +1384,8 @@
   "model": 0,
   "name": "경기도 남양주시",
   "nopos": 110,
-  "sha": "650ee9de7d86c89b0be7528f8922948e123dc653426e45a4102dae2ca4464eba",
-  "size": 1791365
+  "sha": "b4e00110bdf5c4e67a6790323a7ef67197b2846bf5c058ce150e0fc804128f70",
+  "size": 1791354
  },
  "4000000": {
   "bbox": [
@@ -1401,8 +1401,8 @@
   "model": 0,
   "name": "경기도 오산시",
   "nopos": 121,
-  "sha": "9ff3ef60fb2c00433e95610813941d82757e5dd9d7751d10b3514fa034b3d7c4",
-  "size": 593349
+  "sha": "11243f6088801f313462ed413cc2e6cc653476c5befe5218eb53b79634bd6f1c",
+  "size": 593360
  },
  "4010000": {
   "bbox": [
@@ -1435,7 +1435,7 @@
   "model": 0,
   "name": "경기도 군포시",
   "nopos": 16,
-  "sha": "90fdf9d1ac6ec0816c61c36b42aabf646e68439f40f98eed271d926aa1e1ba70",
+  "sha": "784e376e3dfa3e3f6dc293e056f5e32a28275763ec1a062442f0426750f90d0e",
   "size": 558620
  },
  "4030000": {
@@ -1486,7 +1486,7 @@
   "model": 0,
   "name": "경기도 용인시",
   "nopos": 180,
-  "sha": "65b48bdc3a6f7b29138f3890c5204fd921b2b2b02c08c221ef2d79a2a69d2783",
+  "sha": "d2951b9cf69944bd9a86428f629713b43d3366e3304c01161e6e0e9d6e9008c6",
   "size": 2321597
  },
  "4060000": {
@@ -1520,8 +1520,8 @@
   "model": 0,
   "name": "경기도 이천시",
   "nopos": 66,
-  "sha": "1bd5ab93b2a85182b77abdfea563f7bc003fe1b4d210862412c69d9a483c51a8",
-  "size": 739776
+  "sha": "f5aeee264393e95dc6024e35554780760e34f502911672528494d3212b5b4313",
+  "size": 739782
  },
  "4080000": {
   "bbox": [
@@ -1537,7 +1537,7 @@
   "model": 0,
   "name": "경기도 안성시",
   "nopos": 93,
-  "sha": "6bbbe7bedfdc0d5490592b942407533eb290fef277509f8f7085491637965cbe",
+  "sha": "33a5ad83460cdbf796a40cd5cfc8c13aa688688f241e590edca83b5d04c15de7",
   "size": 701950
  },
  "4090000": {
@@ -1554,7 +1554,7 @@
   "model": 0,
   "name": "경기도 김포시",
   "nopos": 226,
-  "sha": "73773266b4fb2db229172f0f1282bef4414715e5f41de74d5b53b8bfe7f3b03d",
+  "sha": "9b0e62491ade3007e7e827815b168d422208139a5122e6ed213c0fbb46a32afa",
   "size": 1146320
  },
  "4140000": {
@@ -1621,7 +1621,7 @@
   "last": "20261223",
   "model": 0,
   "name": "강원특별자치도 춘천시",
-  "sha": "88c16ec10e22cfc8db99e41f287859efc6fce763138f6ee86959375861c434a7",
+  "sha": "3449604754ac0a06c50ee49b8ef2f891d5eb648b914a57b9e6e5e3ba7e146375",
   "size": 1073973
  },
  "4191000": {
@@ -1637,7 +1637,7 @@
   "last": "20261223",
   "model": 0,
   "name": "강원특별자치도 원주시",
-  "sha": "68bf339dad1c63073702ad0ee6eccdc2d560f4eb5f3d4b588980b48bd6ea117d",
+  "sha": "e5a39f34e78ec461cdba9d4a090c689a3948d5d561a44eb7d5d7b7841c9ebb00",
   "size": 1326706
  },
  "4201000": {
@@ -1654,8 +1654,8 @@
   "model": 0,
   "name": "강원특별자치도 강릉시",
   "nopos": 75,
-  "sha": "7eb600b8e0dab4021c5713df7be0f2f42f0689fe512bd2dfdd84e86285ce6bf7",
-  "size": 1029246
+  "sha": "e3573517abcfdd6a64d85daef4c83fcd05e78c76e8945a1b5269a56dd09d6bb3",
+  "size": 1029252
  },
  "4211000": {
   "bbox": [
@@ -1705,8 +1705,8 @@
   "model": 0,
   "name": "강원특별자치도 속초시",
   "nopos": 29,
-  "sha": "eff6a1fcb5395e676145be5e4c875e172bb694c532ee60db51b5dbd663bfa36c",
-  "size": 512813
+  "sha": "a4ff8d3caa5efc92141d0264e0313ffda0d7dc2e33af165ac3984549c54fca7b",
+  "size": 512807
  },
  "4241000": {
   "bbox": [
@@ -1875,7 +1875,7 @@
   "model": 0,
   "name": "강원특별자치도 인제군",
   "nopos": 17,
-  "sha": "7a69905944243638c3a278bb13f6d6da85601896269d90eb87012417889544e5",
+  "sha": "241aec8818d1bbd39a9d96144d54256e71faf018dce6ebfac15a8da238456234",
   "size": 167449
  },
  "4341000": {
@@ -1926,8 +1926,8 @@
   "model": 0,
   "name": "충청북도 충주시",
   "nopos": 45,
-  "sha": "8654538ea83bae03540b3427cc0f06d795e4c5a76996857177245b7129982a09",
-  "size": 844096
+  "sha": "9912a40a65356e437920ce4ffa63df3b329cc40b33b3fe0f8dee906f74b1a526",
+  "size": 844107
  },
  "4400000": {
   "bbox": [
@@ -2045,7 +2045,7 @@
   "model": 0,
   "name": "충청북도 음성군",
   "nopos": 137,
-  "sha": "aa58cbc444ebb5aa5a8e4f151ad193612a1d0bc1266eb24431a0eaa6aad8a181",
+  "sha": "d9182f02a1f3609cd28218c823cb345ad634765a3acffb28fdc450a4a7fd6e2c",
   "size": 459055
  },
  "4480000": {
@@ -2078,8 +2078,8 @@
   "last": "20261220",
   "model": 0,
   "name": "충청남도 천안시",
-  "sha": "f7b0ff282c8cc561cac57fa90f6f0dd70beec8fae05811568ccae7861e36a9d8",
-  "size": 2149595
+  "sha": "25172c6b80c5429ae55f778684212bac9deb0d57805d7fadbfca83fc8c2a5a61",
+  "size": 2149645
  },
  "4500000": {
   "bbox": [
@@ -2127,7 +2127,7 @@
   "last": "20261220",
   "model": 0,
   "name": "충청남도 아산시",
-  "sha": "9a9da4cb2267ec9b419d6c3e9494abab23b163ee06ca8d3280d629f6759a660e",
+  "sha": "582bc2ce8fedfe5987b22e62302b1327babff06a636c0ddf76735237ad67506c",
   "size": 1137155
  },
  "4530000": {
@@ -2160,7 +2160,7 @@
   "model": 0,
   "name": "충청남도 논산시",
   "nopos": 50,
-  "sha": "17ddc2433e78924a482eda8844de36dcf2f7e83ff71c8aceb48f4dda5a349cda",
+  "sha": "4cc9bedb96808cdfe69eecda110fc65597a74fac47bcad6f5d24b1dae7720f3f",
   "size": 411089
  },
  "4550000": {
@@ -2257,8 +2257,8 @@
   "last": "20261220",
   "model": 0,
   "name": "충청남도 예산군",
-  "sha": "f95e469193390279bcef208f30322edf15843de726daabcb76bc1dd75b9a51f0",
-  "size": 291234
+  "sha": "7f36f5a3c27b32e0e42a31af04e8b3bf66f4c2d0c4fb61302c0b9faa693211cb",
+  "size": 291245
  },
  "4620000": {
   "bbox": [
@@ -2290,7 +2290,7 @@
   "model": 0,
   "name": "전북특별자치도 전주시",
   "nopos": 64,
-  "sha": "6e2611d193b60697ea49ab22ec5912f287b3f5b20ca1a4e3af1069123e3e98f6",
+  "sha": "76767e11fc612a5cb5e2d0e52363d6b823525946694c53f527c2fd98bd1cc107",
   "size": 2048297
  },
  "4671000": {
@@ -2324,7 +2324,7 @@
   "model": 0,
   "name": "전북특별자치도 익산시",
   "nopos": 58,
-  "sha": "ee420c0913ec416bf8ca71ebf8510e2eee06c9ac7eb316616736d129555f0fbf",
+  "sha": "77aa876688c1fd0ab1ae41b67e49542a247b619ce2cda2f7afe05e4ad9a5688c",
   "size": 796322
  },
  "4691000": {
@@ -2358,7 +2358,7 @@
   "model": 0,
   "name": "전북특별자치도 남원시",
   "nopos": 14,
-  "sha": "b9da87078084be249dcfee962409b54ba4becb72a18c0bb5090bdb0116d44449",
+  "sha": "2fc44f8d824a50dde4f49e223d9fcc31b540d2a610ec5a8857735662f461dac0",
   "size": 280229
  },
  "4711000": {
@@ -2409,8 +2409,8 @@
   "model": 0,
   "name": "전북특별자치도 진안군",
   "nopos": 8,
-  "sha": "2acae929e41040dff328d7255bdb75e6aed9846f2602cb40362623f607f727ea",
-  "size": 71096
+  "sha": "5efcabd857052577db5204f23190f70464ebba476327476582d1ed157a532f3b",
+  "size": 71090
  },
  "4741000": {
   "bbox": [
@@ -2511,8 +2511,8 @@
   "model": 0,
   "name": "전북특별자치도 부안군",
   "nopos": 26,
-  "sha": "e62817aa650e0e0614c0089b124df9fad88750fa21818cc1e75cf2425d847e79",
-  "size": 185905
+  "sha": "391fb65fcc5287664b9174e177c5115471297d2fe109b915c331fd13da4c6db8",
+  "size": 185899
  },
  "5020000": {
   "bbox": [
@@ -2527,8 +2527,8 @@
   "last": "20261220",
   "model": 0,
   "name": "경상북도 포항시",
-  "sha": "683568c8d930f58ddeefa5746a2c09afd941c7b44a920d7ef2461d5d9577ff48",
-  "size": 1894834
+  "sha": "33f491cbedfc009a633c5caf7e0755f38f3bc32b4b5095541c0be906290eb0ea",
+  "size": 1894828
  },
  "5050000": {
   "bbox": [
@@ -2543,7 +2543,7 @@
   "last": "20261220",
   "model": 0,
   "name": "경상북도 경주시",
-  "sha": "83fdeb31dc6452d2f4f04c42abdcb2b418a88f0c745335ef464bfdfac32432ca",
+  "sha": "288ea2a00453b36f5c36f36e74e3ea589bd41d894162bec185956da7fa7b252c",
   "size": 1180273
  },
  "5060000": {
@@ -2591,7 +2591,7 @@
   "last": "20261220",
   "model": 0,
   "name": "경상북도 구미시",
-  "sha": "4b61af572d755a505518fff134dfdca9869e6bdf94aadb9bc950225cdabf3c5c",
+  "sha": "7853a042f987aef1298f76d6f1146d4d71761239ca50625a63043e267b344358",
   "size": 1304548
  },
  "5090000": {
@@ -2752,7 +2752,7 @@
   "last": "20261220",
   "model": 0,
   "name": "경상북도 영덕군",
-  "sha": "76afaa3055771652cfd5aa746981d8acdef75b41c1ce0d0987efde179d747b0d",
+  "sha": "1adfb5d2be2d6890554bd7a938ff5900836fd09c3e6fa22c0461b90488c82092",
   "size": 195665
  },
  "5190000": {
@@ -2896,8 +2896,8 @@
   "last": "20261220",
   "model": 0,
   "name": "경상남도 진주시",
-  "sha": "1f979fc1169314c0300bcf80e100ef0b1777da058d811336358b51d345a70709",
-  "size": 1265807
+  "sha": "4a4ba67dfa533efb3fada0398481f4646e3a569b67aebc508ba8bd05913823a5",
+  "size": 1265802
  },
  "5330000": {
   "bbox": [
@@ -2912,7 +2912,7 @@
   "last": "20261220",
   "model": 0,
   "name": "경상남도 통영시",
-  "sha": "e2f7b6e111828b019ca9f889c47e58d2180377435b6daea52f59ccb97f861968",
+  "sha": "0e8f9122b92d953b23babbc660de86697e3a9b446d4396dc5878463435678823",
   "size": 506844
  },
  "5340000": {
@@ -2928,7 +2928,7 @@
   "last": "20261220",
   "model": 0,
   "name": "경상남도 사천시",
-  "sha": "b13bc5b27827f319d73e2d890d99c1bd6a398789cec7d3869aae883869212d6b",
+  "sha": "7db60db131b4f173a68090e35323594590edcfca7febdaae7d1b083bc64d696b",
   "size": 433587
  },
  "5350000": {
@@ -2944,8 +2944,8 @@
   "last": "20261221",
   "model": 0,
   "name": "경상남도 김해시",
-  "sha": "e0d6c647fe0d8c4e909e0aa81b617b5a27d6525d4c7d3dd4e16cef741206ba42",
-  "size": 1808014
+  "sha": "70261dd0c1c1d0a7951148d29d3ebe1e166191eda3fc92b89bc2c00ff925bafc",
+  "size": 1808003
  },
  "5360000": {
   "bbox": [
@@ -2960,8 +2960,8 @@
   "last": "20261221",
   "model": 0,
   "name": "경상남도 밀양시",
-  "sha": "9f5162c4119bdc37a54a520e93a17ff3dda838a0a401b3e4d240bd5af643abfd",
-  "size": 383651
+  "sha": "f35778ea15bf2655f1c44d0a783caabb8af26d6f84c537bf3f18c64f67080bc6",
+  "size": 383645
  },
  "5370000": {
   "bbox": [
@@ -2992,8 +2992,8 @@
   "last": "20261221",
   "model": 0,
   "name": "경상남도 양산시",
-  "sha": "f17559807ce493def83f13678be60a573f2c87862b50649bc45f1a829fc8cccb",
-  "size": 1188089
+  "sha": "c5b0498c6ba09d9bec2fbf01a488470c51820ba26da8e88790e65ad9d5f3bed2",
+  "size": 1188100
  },
  "5390000": {
   "bbox": [
@@ -3024,8 +3024,8 @@
   "last": "20261221",
   "model": 0,
   "name": "경상남도 함안군",
-  "sha": "5d2dcc7176bca419abeaae9b30c864919f899d29f88cd5ed26eac9e633f2ebde",
-  "size": 204937
+  "sha": "f1d53b9f07c40914f72d0599f4ee7b404524be52033ab224d7037a86a408a802",
+  "size": 204948
  },
  "5410000": {
   "bbox": [
@@ -3040,8 +3040,8 @@
   "last": "20261221",
   "model": 0,
   "name": "경상남도 창녕군",
-  "sha": "e63b5d4b3d61926af1129e9db1753dec0f722c2c6ed39553f7fa3aefe8ab63cd",
-  "size": 222375
+  "sha": "e66089bf8d5d831f473b7c3a3a56978375c6895e6d7f5d649d097a1891d11b1d",
+  "size": 222378
  },
  "5420000": {
   "bbox": [
@@ -3168,8 +3168,8 @@
   "last": "20261221",
   "model": 0,
   "name": "경기도 화성시",
-  "sha": "910a31bb14b497b0625e207249b44b76e5784a1710bf223e4b9f0c32f0371fd9",
-  "size": 2588285
+  "sha": "4ffba9e74cd66b8e9333ef4835cef13fcf03cbc46eae2c33c801eeeb7d46185f",
+  "size": 2588274
  },
  "5540000": {
   "bbox": [
@@ -3216,8 +3216,8 @@
   "last": "20261221",
   "model": 0,
   "name": "충청남도 계룡시",
-  "sha": "f1019246db08329f420d082c4d4ad2edc5f09571f74ae91ec59a9643763ed09e",
-  "size": 114416
+  "sha": "c62ad6d24517370d3ce111699f435680809bcff12b7f08eec60b8454df9dd581",
+  "size": 114405
  },
  "5590000": {
   "bbox": [
@@ -3232,8 +3232,8 @@
   "last": "20261221",
   "model": 0,
   "name": "경기도 양주시",
-  "sha": "32408fc325b4dc3ca201b9fd8de113b755c9f7af727ee2a1eaef3d227d8cf8e8",
-  "size": 755312
+  "sha": "5eece3e30ce65d20b1bb0a9a9165c47e579828500711586fb1a7d73271fde9d9",
+  "size": 755271
  },
  "5600000": {
   "bbox": [
@@ -3248,8 +3248,8 @@
   "last": "20261221",
   "model": 0,
   "name": "경기도 포천시",
-  "sha": "ad50b2979b46ed80474bc6d6bc80231558a3c4d5586241f9bedab123955243b7",
-  "size": 689154
+  "sha": "218b846640e0c6912ba85140ff34e451488e6916ffd6a68139591818cbd51bdc",
+  "size": 689148
  },
  "5670000": {
   "bbox": [
@@ -3265,8 +3265,8 @@
   "last": "20261221",
   "model": 0,
   "name": "경상남도 창원시",
-  "sha": "1cdc97ecda653a801b2f8bdeaf142f88d6bc17b333b5a6ef94e0da164bc0a480",
-  "size": 3494351
+  "sha": "e44a03cbc4d0fa6233c29172a664ff5a344c0d432d3add5cd242faddb7f28138",
+  "size": 3494398
  },
  "5680000": {
   "bbox": [
@@ -3297,7 +3297,7 @@
   "last": "20261221",
   "model": 0,
   "name": "세종특별자치시",
-  "sha": "8c888ca0f2a76a0275f2a33c3095c278ba8ef48587b714d3d15e882417e1b070",
+  "sha": "d025b957dfa659af5e25d793513853c2eb13c8df09359b77c391d33e2024a5b6",
   "size": 1003034
  },
  "5700000": {
@@ -3329,8 +3329,8 @@
   "last": "20261221",
   "model": 0,
   "name": "충청북도 청주시",
-  "sha": "aac68eb5b831a413afbb817773e8188d6086e1ee4bc0a84f967dd8e208a9e8ea",
-  "size": 2891882
+  "sha": "729a42ac4f35ed1589774646eac4936a3258fe93fd9f9ea5a697810ccfa64627",
+  "size": 2891871
  },
  "5780000": {
   "bbox": [
@@ -3345,8 +3345,8 @@
   "last": "20261221",
   "model": 0,
   "name": "전남광주통합특별시 목포시",
-  "sha": "986143f2f3bdf209760f7a723062b9cd7494056e9ec51637c41f249536710f8c",
-  "size": 944264
+  "sha": "d8852e0a1bc724ecdd39b3cfca18e98e98a1fdeff5b4e14a022f066a4ccd62e8",
+  "size": 944256
  },
  "5785000": {
   "bbox": [
@@ -3377,7 +3377,7 @@
   "last": "20261221",
   "model": 0,
   "name": "전남광주통합특별시 순천시",
-  "sha": "2741ffdef54ccda80d8c76bede82ab4136477e601bd215d9cc8c4c3d9fc6997b",
+  "sha": "b8ad0fff8b3133b42b8961ab143bc39cafc239fd9263878d52a0252b044b0db1",
   "size": 1006464
  },
  "5795000": {
@@ -3425,8 +3425,8 @@
   "last": "20261221",
   "model": 0,
   "name": "전남광주통합특별시 동구",
-  "sha": "53d55b8d8b93b1d442318dc4de54adfe6871eedbe4a7719c86c45c958a0629cb",
-  "size": 558179
+  "sha": "83c09abb8b721fa431ae76038036434a90d8444a8f8d7adcce703c7bf02d3c20",
+  "size": 558185
  },
  "5810000": {
   "bbox": [
@@ -3473,7 +3473,7 @@
   "last": "20261221",
   "model": 0,
   "name": "전남광주통합특별시 북구",
-  "sha": "0bb55b289186f70ed8a39a2850866bfd5183bcab9cbbd561f14312acb3013b47",
+  "sha": "39407782ef783346d7b79b02140c78141474efc6eb250aee68a74717e7fe77a3",
   "size": 1135396
  },
  "5825000": {
@@ -3553,8 +3553,8 @@
   "last": "20261221",
   "model": 0,
   "name": "전남광주통합특별시 고흥군",
-  "sha": "f5cc49f718ff40150685c7acf4206694236dc7d8fb694c4d7cbc2d804d303fe4",
-  "size": 197322
+  "sha": "5a66dc9e51ceb41848d77ef6b6437282ba736700f6a54aaacb5de54fe0977392",
+  "size": 197314
  },
  "5850000": {
   "bbox": [
@@ -3649,8 +3649,8 @@
   "last": "20261221",
   "model": 0,
   "name": "전남광주통합특별시 영암군",
-  "sha": "9c12ced06f5938da79d8fe1506931ca8dd81c09509339ab41a8be4da2def47d2",
-  "size": 190924
+  "sha": "81a6af6b960925625b924985d2f29076eb0051018d2f511c16dd62b493f7cf2c",
+  "size": 190918
  },
  "5880000": {
   "bbox": [
@@ -3729,8 +3729,8 @@
   "last": "20261221",
   "model": 0,
   "name": "전남광주통합특별시 완도군",
-  "sha": "36b666549272f12c289ecd3d35783ad60394b520ea103c07edcdb7e78ec0a862",
-  "size": 166819
+  "sha": "0c88ab1987345230a0f7ac702d80bace7329af994f556de3595826ea0ca54077",
+  "size": 166813
  },
  "5905000": {
   "bbox": [
@@ -3777,7 +3777,7 @@
   "last": "20261222",
   "model": 0,
   "name": "제주특별자치도 제주시",
-  "sha": "8027295bce44834a8b1f657bf17d02bb97f790d3eca6dcad9f97a554f541a340",
+  "sha": "6e8b4a2ca8cf0df8730b39d8e5baf72675b2ff96b4b52d2e75b98aa8b1f58e82",
   "size": 2642631
  },
  "6520000": {
