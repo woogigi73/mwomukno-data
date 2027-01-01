@@ -3101,11 +3101,11 @@
   "count": 419,
   "estimate": 379,
   "geo": 2,
-  "last": "20261227",
+  "last": "20270102",
   "model": 0,
   "name": "경상남도 의령군",
   "nopos": 6,
-  "sha": "2e38c9407d5d0997557054c03a90d8dbc3d35ec697f961968209749ccfa4b465",
+  "sha": "bf9d9dcfaec8eafeff915e304ff1ae38912e076a6092b753230bbd37acb6eddd",
   "size": 83085
  },
  "5400000": {
@@ -3115,15 +3115,15 @@
    35387346,
    128573471
   ],
-  "count": 1025,
+  "count": 1022,
   "estimate": 931,
   "geo": 2,
-  "last": "20261227",
+  "last": "20270102",
   "model": 0,
   "name": "경상남도 함안군",
   "nopos": 28,
-  "sha": "c822744966b08abcf82cc05cd6e923bdbb584aabb2c4c72b136ec45a00861563",
-  "size": 205489
+  "sha": "61127885d0f8169d27c26ff35fe22dbbd7f77f94709cdeaaa4f7dc551e5d6a67",
+  "size": 204991
  },
  "5410000": {
   "bbox": [
@@ -3135,12 +3135,12 @@
   "count": 1113,
   "estimate": 1024,
   "geo": 2,
-  "last": "20261227",
+  "last": "20270102",
   "model": 0,
   "name": "경상남도 창녕군",
   "nopos": 16,
-  "sha": "35005e52f1605c27075a06f8020253d8b551fc736dc2cbc19223f7083bd2ec93",
-  "size": 219346
+  "sha": "ed6f60559719f9a23241e7011209fef1df249250f8815e47d0f322c356adf53a",
+  "size": 219338
  },
  "5420000": {
   "bbox": [
@@ -3149,15 +3149,15 @@
    35109284,
    128496803
   ],
-  "count": 896,
+  "count": 892,
   "estimate": 820,
   "geo": 2,
-  "last": "20261227",
+  "last": "20270102",
   "model": 0,
   "name": "경상남도 고성군",
   "nopos": 25,
-  "sha": "d32efbd2841d0302257a60d6d5b0d62c6cfd9d5b3ca730fb20840c9e7f1ce7e2",
-  "size": 181763
+  "sha": "0e7ebbf9e9c0b1b33f46ccfb262b64177b0539f0f5d2d17af9e501c2f3e60db0",
+  "size": 180825
  },
  "5430000": {
   "bbox": [
@@ -3166,15 +3166,15 @@
    34946289,
    128075220
   ],
-  "count": 1017,
+  "count": 1013,
   "estimate": 927,
   "geo": 2,
-  "last": "20261227",
+  "last": "20270102",
   "model": 0,
   "name": "경상남도 남해군",
   "nopos": 19,
-  "sha": "11081b6e5b932698cdf549891166d6424a977196a32f72718e0c07fcc48a3788",
-  "size": 207913
+  "sha": "a1cd2520caf03d649b78e15278f3490f92a1d81404fd089b756217d26d05d226",
+  "size": 207119
  },
  "5440000": {
   "bbox": [
@@ -3183,15 +3183,15 @@
    35289881,
    127921411
   ],
-  "count": 884,
+  "count": 882,
   "estimate": 820,
   "geo": 2,
-  "last": "20261227",
+  "last": "20270102",
   "model": 0,
   "name": "경상남도 하동군",
   "nopos": 11,
-  "sha": "b9d3529afd2666c0482c4ea8c0115089b989bc13f89c8ff06ac12db2f5316778",
-  "size": 175075
+  "sha": "11bf187847e9db1ae3899a22b0394d8e3497637fa7580df489a46088175b3ba7",
+  "size": 174747
  },
  "5450000": {
   "bbox": [
@@ -3200,15 +3200,15 @@
    35551214,
    128083767
   ],
-  "count": 688,
+  "count": 686,
   "estimate": 607,
   "geo": 2,
-  "last": "20261227",
+  "last": "20270102",
   "model": 0,
   "name": "경상남도 산청군",
   "nopos": 6,
-  "sha": "411f116a2b7bd198849b268210f0c016d7ab0d49fb904285d896addb0a4bfdac",
-  "size": 138103
+  "sha": "017d211f227dd107e4b8356ce9b7f72365e3658a9f7e22c0babe692441d423cd",
+  "size": 137745
  },
  "5460000": {
   "bbox": [
@@ -3217,15 +3217,15 @@
    35739706,
    127840734
   ],
-  "count": 692,
+  "count": 696,
   "estimate": 636,
   "geo": 2,
-  "last": "20261227",
+  "last": "20270102",
   "model": 0,
   "name": "경상남도 함양군",
   "nopos": 3,
-  "sha": "281055faa0bb9d5d5400be0bc524eb751e872546913c9700d35ceb8fd187dbdc",
-  "size": 135866
+  "sha": "2c3118f83544a55b0dc24bf21a98114886df9d267a86e81d7230460801ae7f22",
+  "size": 136580
  },
  "5470000": {
   "bbox": [
@@ -3234,15 +3234,15 @@
    35902040,
    128058835
   ],
-  "count": 1079,
+  "count": 1075,
   "estimate": 981,
   "geo": 2,
-  "last": "20261227",
+  "last": "20270102",
   "model": 0,
   "name": "경상남도 거창군",
   "nopos": 15,
-  "sha": "674c4a893088432f731ebe3aa57a43fc3d7063920d295a6f3ac389763558a05c",
-  "size": 218951
+  "sha": "6b258eb1cd21d0b303df1235d829ca565bfdedbf3ae3f2b39f48c3b964a4cd5b",
+  "size": 218194
  },
  "5480000": {
   "bbox": [
@@ -3254,12 +3254,12 @@
   "count": 658,
   "estimate": 618,
   "geo": 2,
-  "last": "20261227",
+  "last": "20270102",
   "model": 0,
   "name": "경상남도 합천군",
   "nopos": 11,
-  "sha": "c36eb2418546c4893c7c74ae380d4d71c32e6ff101604d1c6ced35dbfd402ca4",
-  "size": 128584
+  "sha": "640e3696397b6752ec7dbc64ed582fa50cbc3737f3bdb752769adcd5a9f16cfa",
+  "size": 128594
  },
  "5530000": {
   "bbox": [
